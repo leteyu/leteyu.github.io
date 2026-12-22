@@ -1,118 +1,114 @@
 /* ==========================================================================
-   LETEYU — Blog Essays Data
-   Prepend a new object to window.BLOG_POSTS to publish a new essay.
+   Boyuan Wang (leteyu) — Technical Essays Data
+   Aligned with AI Application Engineering & Systems Architecture Portfolio.
    ========================================================================== */
 window.BLOG_POSTS = [
   {
-    slug: "same-kernel-webview-9010",
-    title: "Same-Kernel WebView Sync: Ending Repeated 9010 Blocks",
-    summary: "Why switching between native HTTP clients and WebView breaks WAF sessions after human verification, and how sharing a single Chromium/ArkWeb kernel fixed it on Android and HarmonyOS NEXT.",
+    slug: "local-llm-gateway-llama-cpp",
+    title: "Serving Qwen3.5-4B (GGUF) with llama.cpp (CUDA) & a FastAPI SSE Gateway",
+    summary: "How I containerized a local CUDA-accelerated llama.cpp inference server (:8010) and built a FastAPI gateway exposing unified auth, routing, /metrics, and OpenAI-compatible SSE streaming.",
     date: "2026-12-23",
-    category: "Engineering",
-    tags: ["Android", "HarmonyOS", "WebView", "Networking"],
+    category: "LLM Serving",
+    tags: ["llama.cpp", "CUDA", "GGUF", "FastAPI", "SSE"],
     featured: true,
+    readMin: 6,
+    body: [
+      { type: "p", text: "To serve teachers, students, and administrators across Web, API, and mobile clients without relying on external cloud APIs, I built a self-hosted AI application platform around a quantized Qwen3.5-4B (GGUF) model running on local NVIDIA GPUs." },
+      { type: "h2", text: "1. Containerized Inference Layer (:8010)" },
+      { type: "p", text: "The inference engine runs llama.cpp with CUDA acceleration inside a dedicated Docker container. Key parameters were tuned against actual GPU VRAM ceilings under multi-user concurrency:" },
+      { type: "ul", items: [
+        "Context window & KV-cache sizing: Balanced context length against batch/slot concurrency so parallel requests stay within VRAM without OOM kills.",
+        "Sampling & OpenAI compatibility: Exposed standard /v1/chat/completions endpoints alongside Prometheus-ready /metrics for token throughput and slot utilization.",
+        "Network isolation: Bound inference (:8010) to an internal Docker network so external clients only ever touch the FastAPI gateway."
+      ]},
+      { type: "h2", text: "2. Unified FastAPI Streaming Gateway" },
+      { type: "p", text: "Rather than letting Web and mobile clients call the model server directly, FastAPI sits in front as a lightweight API gateway handling authentication, request routing, and async Server-Sent Events (SSE) proxying." },
+      { type: "code", lang: "python", text: "@app.post(\"/v1/chat/completions\")\nasync def proxy_chat(req: Request, user=Depends(verify_token)):\n    payload = await req.json()\n    if payload.get(\"stream\"):\n        return StreamingResponse(\n            stream_from_llama(payload), media_type=\"text/event-stream\"\n        )\n    return await forward_json(LLAMA_URL, payload)" },
+      { type: "h2", text: "3. Why Decouple the Gateway Early" },
+      { type: "p", text: "Keeping auth, rate control, and OpenAI-format normalization inside FastAPI allows swapping underlying GGUF weights or scaling inference containers without changing a single line in Web or mobile clients." },
+      { type: "callout", text: "Key takeaway: Treat llama.cpp strictly as a stateless compute backend on an internal Docker network, and let FastAPI own auth, SSE streaming, and business routing." }
+    ]
+  },
+  {
+    slug: "decoupled-skill-runner",
+    title: "Decoupling LLM Inference from Business Logic with a Skill Runner Container",
+    summary: "Separating Skill Runner (:8020) from llama.cpp (:8010) to ship academic data analysis and automated Word/HTML report generation without bloating the inference container.",
+    date: "2026-12-21",
+    category: "AI Systems",
+    tags: ["FastAPI", "Agent", "Skill Runner", "Docker"],
+    featured: false,
     readMin: 5,
     body: [
-      { type: "p", text: "Building a read-only Chaoxing coursework reminder surfaced a stubborn failure mode: even right after completing a slider challenge inside the in-app WebView, the very next background sync request triggered another 9010 block." },
-      { type: "h2", text: "1. Root Cause: Split Fingerprints & Cookie Jars" },
-      { type: "p", text: "Inspecting request traces isolated three compounding causes:" },
+      { type: "p", text: "Packing document generation, data analysis libraries, and prompt pipelines into the same container as CUDA inference creates fragile deployments and slow rebuilds. Splitting business execution into a standalone Skill Runner (:8020) solved both." },
+      { type: "h2", text: "1. Service Boundary (:8010 vs :8020)" },
       { type: "ul", items: [
-        "TLS & User-Agent mismatch: Verification ran inside Chromium / ArkWeb, while sync requests fell back to Java HttpURLConnection or HarmonyOS @ohos.net.http—immediately flagging a cross-client session shift.",
-        "Incomplete WAF cookie handoff: Post-challenge tokens often include HttpOnly and host-scoped cookies. Manual header assembly drops attributes, and clearing cookies around verification wiped valid tickets.",
-        "Request storms: Firing parallel fetches for courses, homework, exams, chapters, and detail pages right after login tripped rate limits within seconds."
+        "Inference Container (:8010): Only runs llama.cpp (CUDA) and GGUF weights. Rarely restarts; GPU memory remains predictable.",
+        "Skill Runner Container (:8020): Hosts Python business skills—chat assistant workflows, academic data analysis skills, and automated Word / HTML report generators.",
+        "Gateway Coordination: FastAPI routes pure chat completions to :8010 and dispatches structured tool/report tasks to :8020, which calls :8010 over the internal bridge when reasoning is needed."
       ]},
-      { type: "h2", text: "2. One Kernel from Verification Through Sync" },
-      { type: "p", text: "The fix was architectural: stop switching HTTP stacks. Route post-login read-only sync through the exact same WebView engine and cookie store used by the verification page." },
-      { type: "code", lang: "java", text: "// Android: MainActivity.java / NativeBridge.java\n// Route sync calls through webViewFetchAsync on the same cxWebView\n// Preserve CookieManager state across verification\ncxWebView.evaluateJavascript(\n  \"fetch(url, { credentials: 'include' }).then(r => r.text())\",\n  callback\n);" },
-      { type: "p", text: "On HarmonyOS NEXT, a persistent 1×1 hidden ArkWeb instance (bgWebController) is injected into ChaoxingService.ets via setWebTransport(), sharing WebCookieManager with the interactive login/verify sheet while removing clearAllCookiesSync() around verification." },
-      { type: "h2", text: "3. Pacing & Instant Circuit-Breaking" },
+      { type: "h2", text: "2. Production Scenarios Delivered" },
+      { type: "p", text: "This separation enabled rapid iteration on domain skills—including student performance analytics and automated Word/HTML report export—while keeping GPU inference uptime untouched during business deployments." },
+      { type: "callout", text: "Architecture principle: GPU inference containers should be boring and immutable; fast-changing Agent/Skill business code belongs in its own lightweight container." }
+    ]
+  },
+  {
+    slug: "four-layer-llm-observability",
+    title: "Four-Layer Observability for Local LLM Services: Prometheus, Grafana & Exporters",
+    summary: "Orchestrating Node, cAdvisor, NVIDIA GPU, and Blackbox Exporters with Docker Compose, declarative Grafana Provisioning, SMTP alerts, and one-click diagnostics (diagnose.sh).",
+    date: "2026-12-19",
+    category: "Observability",
+    tags: ["Prometheus", "Grafana", "Docker Compose", "NVIDIA GPU"],
+    featured: false,
+    readMin: 5,
+    body: [
+      { type: "p", text: "When a local LLM slows down under concurrent load, guessing whether the bottleneck is host CPU, container memory limits, GPU VRAM saturation, or an unreachable gateway wastes time. I built a four-layer telemetry stack orchestrated entirely via Docker Compose." },
+      { type: "h2", text: "1. Four-Layer Metric Collection" },
       { type: "ul", items: [
-        "Aggregate endpoints first: Smart sync avoids bulk per-item detail lookups by default.",
-        "Jittered serial pacing: 1250ms + 0..650ms between requests and 2200ms + 0..900ms between courses.",
-        "Immediate 9010 circuit-breaker: On any verification response, halt the queue and open the official verification page for the user—never attempt to bypass."
+        "Host Layer (Node Exporter): Linux CPU load, memory pressure, disk I/O, and network saturation.",
+        "Container Layer (cAdvisor): Per-container CPU, RAM, and restart counts across FastAPI, llama.cpp (:8010), and Skill Runner (:8020).",
+        "Accelerator Layer (NVIDIA GPU Exporter): GPU utilization, VRAM consumption, temperature, and power draw during GGUF inference.",
+        "Probe Layer (Blackbox Exporter + /metrics): Endpoint availability, HTTP latency, and llama.cpp inference throughput."
       ]},
-      { type: "callout", text: "Takeaway: Against modern WAFs, keeping one kernel, one cookie container, and human-paced serial requests beats every clever header workaround." }
+      { type: "h2", text: "2. Declarative Provisioning & Operational Loop" },
+      { type: "p", text: "Dashboards and datasources are generated and imported via scripts using Grafana Provisioning—eliminating manual UI setup on fresh hosts. Prometheus alert rules trigger SMTP email notifications on VRAM spikes or service probes failing, backed by a one-click shell inspection script (diagnose.sh)." },
+      { type: "code", lang: "bash", text: "# diagnose.sh — quick health snapshot across containers, GPU & endpoints\ndocker compose ps\nnvidia-smi --query-gpu=utilization.gpu,memory.used,memory.total --format=csv\ncurl -sf http://localhost:8010/health && curl -sf http://localhost:8020/health" },
+      { type: "callout", text: "Ops takeaway: Observability only pays off when dashboards are reproducible via Provisioning and alerts pair directly with fast diagnostic scripts." }
+    ]
+  },
+  {
+    slug: "same-kernel-webview-9010",
+    title: "Same-Kernel WebView Sync: Ending Repeated 9010 Blocks on Android & HarmonyOS",
+    summary: "Why switching between native HTTP clients and WebView invalidates WAF sessions after verification, and how routing sync through a single Chromium/ArkWeb kernel fixed it.",
+    date: "2026-12-16",
+    category: "Mobile",
+    tags: ["Android", "HarmonyOS", "WebView", "Networking"],
+    featured: false,
+    readMin: 4,
+    body: [
+      { type: "p", text: "While building Chadianwangle—a read-only coursework reminder for Android (174 KB Java + offline WebView) and HarmonyOS NEXT (ArkTS)—sync requests repeatedly hit WAF 9010 blocks immediately after manual verification." },
+      { type: "h2", text: "1. Root Cause & Same-Kernel Fix" },
+      { type: "p", text: "Verification ran inside Chromium/ArkWeb while sync switched back to native HTTP clients, changing the TLS fingerprint and dropping HttpOnly WAF cookies. Routing post-login sync through webViewFetchAsync on Android and a persistent 1×1 hidden ArkWeb on HarmonyOS unified both the TLS stack and cookie container." },
+      { type: "h2", text: "2. Anti-Storm Pacing" },
+      { type: "p", text: "Pairing the same-kernel transport with aggregate-first queries, jittered serial delays (1.25–2.2s), and an immediate 9010 circuit-breaker eliminated repeated verification loops without bypassing any security check." }
     ]
   },
   {
     slug: "zero-flicker-card-morph",
     title: "Frame-by-Frame: Eliminating 90° Card Expansion Flicker",
-    summary: "Diagnosing frame-0 jumps, double-brightening flashes, and GPU blur drops during a 90° card-to-detail morph across Android WebView and HarmonyOS ArkUI.",
-    date: "2026-12-22",
+    summary: "Fixing frame-0 jumps, translucent double-brightening, and GPU blur drops during a 90° card-to-detail transition across Android WebView and HarmonyOS ArkUI.",
+    date: "2026-12-14",
     category: "Craft",
-    tags: ["Animation", "CSS", "ArkUI", "Performance"],
+    tags: ["Animation", "Performance", "ArkUI", "CSS"],
     featured: false,
     readMin: 4,
     body: [
-      { type: "p", text: "Tapping a vertical task card rotates it 90° into a full detail sheet. Scrubbing 60fps screen recordings frame by frame revealed three distinct artifacts: a frame-0 teleport from the origin, a white flash around 70% progress, and mid-flight frame drops on HarmonyOS." },
-      { type: "h2", text: "1. Never Defer Frame-0 Transforms to the Next rAF" },
-      { type: "p", text: "Inserting the morphing hero layer into the DOM and waiting for the next requestAnimationFrame to apply its starting translate3d paints frame 0 at (0, 0), creating a visible jump." },
-      { type: "code", lang: "js", text: "// Apply Frame-0 geometry synchronously before the first paint\napplyDetailMorphFrame(heroCard, startRect, 0);\ncontrolsEl.style.opacity = '0';\nbottomBarEl.style.opacity = '0';\nrequestAnimationFrame(tick);" },
-      { type: "h2", text: "2. Kill Live Backdrop Blur During Flight" },
-      { type: "p", text: "When a translucent flying card overlaps a translucent landing card with combined alpha > 1, luminance spikes in the overlap zone. Recomputing backdrop-filter or backdropBlur(24) on every transformed frame also saturates mobile GPU bandwidth." },
+      { type: "p", text: "Scrubbing 60fps recordings of a 90° card expansion revealed three visual defects: a frame-0 jump from origin, a white luminance spike during handoff, and mid-flight frame drops caused by live backdrop blur." },
+      { type: "h2", text: "Key Fixes" },
       { type: "ul", items: [
-        "Complementary cross-dissolve: Enforce heroOpacity + landingOpacity === 1 throughout the handoff.",
-        "Settled-only blur: Strip live backdrop-filter from the flying hero card on Android; gate ArkUI blur to morphPhase === 'open' ? 24 : 0."
-      ]},
-      { type: "callout", text: "Rule of thumb: Record at 60fps and scrub frame by frame. Frame 0 and the handoff frame hide 90% of perceived jank." }
-    ]
-  },
-  {
-    slug: "why-174kb-android-apk",
-    title: "Shipping a Complete Android App in 174 KB",
-    summary: "Balancing a thin native Java shell with zero-CDN offline assets to ship alarms, linear haptics, and Chaoxing sync in a 174 KB signed APK.",
-    date: "2026-12-20",
-    category: "Mobile",
-    tags: ["Android", "Java", "Size", "Native"],
-    featured: false,
-    readMin: 4,
-    body: [
-      { type: "p", text: "Simple utility apps routinely bloat to 50+ MB from cross-platform runtimes, UI kits, and analytics SDKs. For a deadline reminder opened ten times a day, cold-start speed and small footprint matter." },
-      { type: "h2", text: "1. Keep the Native Layer Focused on OS Primitives" },
-      { type: "p", text: "The Android shell is plain Java wired directly to system services without heavy wrapper frameworks:" },
-      { type: "ul", items: [
-        "AlarmManager & JobScheduler for reliable daily digests and exact pre-deadline reminders.",
-        "VibrationEffect.Composition for 5-level linear motor haptic feedback.",
-        "NativeBridge & CookieManager for local storage, JSON backups, and same-kernel sync."
-      ]},
-      { type: "h2", text: "2. Offline Local Assets, Zero External CDNs" },
-      { type: "p", text: "The UI ships as vanilla HTML, CSS, and ES6 bundled directly inside assets—no remote fonts, no icon CDNs, no JS frameworks. Cold start is immediate even in airplane mode, and the v2/v3 signed APK stays at 174 KB." }
-    ]
-  },
-  {
-    slug: "canvas-screenshot-studio",
-    title: "Local-Only App Store Screenshots with HTML5 Canvas",
-    summary: "Why I built a zero-upload static Canvas tool to crop and export compliant store screenshots directly in the browser.",
-    date: "2026-12-19",
-    category: "Engineering",
-    tags: ["Canvas", "JavaScript", "Static"],
-    featured: false,
-    readMin: 3,
-    body: [
-      { type: "p", text: "Submitting apps to Huawei AppGallery and Android stores requires strict pixel dimensions and aspect ratios, yet uploading unredacted test screenshots to online editors is an unnecessary privacy trade-off." },
-      { type: "h2", text: "Browser-Native Canvas Pipeline" },
-      { type: "p", text: "In appgallery-screenshot-studio-v2, image decoding, aspect-ratio framing, rounded masking, and lossless export all execute locally via Canvas 2D—zero backend, works offline on GitHub Pages." },
-      { type: "code", lang: "js", text: "// Allocate backing buffer at exact target resolution for crisp export\ncanvas.width = targetWidth;\ncanvas.height = targetHeight;\nctx.imageSmoothingEnabled = true;\nctx.imageSmoothingQuality = 'high';" }
-    ]
-  },
-  {
-    slug: "local-first-no-backend",
-    title: "Local-First by Default: Why My Tools Have No Backend",
-    summary: "Maintenance cost, privacy boundaries, and offline durability—why personal utilities are better off living entirely on the user's device.",
-    date: "2026-12-15",
-    category: "Notes",
-    tags: ["Local-First", "Privacy", "Architecture"],
-    featured: false,
-    readMin: 3,
-    body: [
-      { type: "p", text: "Spinning up a backend for a small utility introduces three permanent liabilities: server bills and uptime maintenance, custody of user credentials, and broken offline experiences." },
-      { type: "h2", text: "Let the Device Own the State" },
-      { type: "ul", items: [
-        "Zero credential custody: Tasks and sessions stay in app sandboxes or OS secure vaults like HarmonyOS AssetStoreKit.",
-        "Zero server decay: Even years later, installed apps continue working offline without relying on hosted endpoints.",
-        "Portable backups: Plain JSON import/export solves device migration without vendor lock-in."
-      ]},
-      { type: "p", text: "Keeping architecture minimal leaves more time for interaction polish, frame-accurate animations, and reliable OS integration." }
+        "Synchronous Frame-0 positioning before first paint instead of deferring to the next requestAnimationFrame.",
+        "Complementary cross-dissolve enforcing heroOpacity + landingOpacity === 1 across the transition.",
+        "Removing live backdrop-filter / backdropBlur(24) during 3D flight and enabling blur only in the settled open state."
+      ]}
     ]
   }
 ];

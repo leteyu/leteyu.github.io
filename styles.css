@@ -707,6 +707,79 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-bottom-color: var(--ink);
 }
 
+.u-link-btn {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  background: transparent;
+  padding: 0 0 2px;
+  cursor: pointer;
+}
+
+/* Skills Matrix & Education Ledger */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+}
+
+.skill-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-col p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.skill-col code, .spec-desc code, .poetic-couplet code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  background: var(--recess);
+  color: var(--ink);
+}
+
+.edu-ledger {
+  margin-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.edu-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.edu-date {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.edu-body {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.edu-body strong {
+  font-family: var(--font-serif);
+  font-size: 16px;
+}
+.edu-body p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
 /* Colophon */
 .colophon-grid {
   display: grid;
@@ -1062,6 +1135,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .catalog-head { display: none; }
   .catalog-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
   .cat-date { text-align: left; }
-  .spec-grid, .colophon-grid, .reader-pager { grid-template-columns: 1fr; }
+  .spec-grid, .colophon-grid, .skills-grid, .edu-row, .reader-pager { grid-template-columns: 1fr; }
   .pager-btn.is-next { text-align: left; }
 }

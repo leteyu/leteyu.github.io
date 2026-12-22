@@ -1,11 +1,11 @@
 # leteyu.github.io
 
-Personal blog and engineering journal for **leteyu**, built with zero-dependency HTML, CSS, and ES6 and hosted directly from `master` on GitHub Pages.
+Engineering portfolio and technical blog of **Boyuan Wang (leteyu)** — focused on AI Application Engineering (`llama.cpp` CUDA serving, FastAPI SSE gateways, decoupled Skill Runners, and Prometheus/Grafana observability).
 
 - Live: https://leteyu.github.io/
 
-## Architecture
+## Highlights
 
-- **Editorial Swiss Monograph Layout**: Warm rag-paper light theme (`#F5F3EE`) and pure carbon dark theme (`#0B0B0C`) with a single vermilion seal accent (`#B9382C`), hairline architectural rules, and an inline SVG architecture schematic.
-- **Data-Driven Static Reader**: Essays live in `posts.js` and render client-side with `#/post/<slug>` hash routing, sticky table of contents, reading progress indicator, and instant `⌘K` index search.
-- **Mobile-Native Polish**: 13 KB optimized avatar, `viewport-fit=cover` safe areas, dynamic `theme-color`, pointer-gated hover states (`hover: hover`), and `prefers-reduced-motion` support.
+- **Interview-Ready Architecture Showcase**: Features a 4-layer system topology SVG for the Local LLM Platform (`Web/API/Mobile → FastAPI SSE Gateway → llama.cpp :8010 + Skill Runner :8020 → Prometheus/Grafana/4 Exporters`).
+- **Deep Technical Write-Ups (`posts.js`)**: Covers GGUF/CUDA serving, Skill Runner decoupling, 4-layer observability & `diagnose.sh`, and cross-platform mobile engineering.
+- **Zero-Build Static Architecture**: Pure HTML, CSS, and ES6 hosted on GitHub Pages (`master`), with `#/post/<slug>` hash routing, sticky TOC, reading progress bar, and instant `⌘K` index search.

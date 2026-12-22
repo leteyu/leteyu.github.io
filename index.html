@@ -7,8 +7,8 @@
   <meta name="theme-color" id="themeColorMeta" content="#F5F3EE">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F3EE">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0C">
-  <title>LETEYU — Engineering Notes &amp; Personal Journal</title>
-  <meta name="description" content="Engineering notes and software by leteyu: Android, HarmonyOS NEXT, rendering diagnostics, and local-first tools.">
+  <title>Boyuan Wang (leteyu) — AI Application Engineering &amp; Systems Journal</title>
+  <meta name="description" content="Engineering portfolio and technical blog of Boyuan Wang (leteyu): local LLM serving with llama.cpp (CUDA), FastAPI SSE gateways, Skill Runner orchestration, and Prometheus/Grafana observability.">
   <link rel="canonical" href="https://leteyu.github.io/">
   <link rel="icon" href="./images/favicon.ico">
   <link rel="stylesheet" href="./styles.css">
@@ -32,14 +32,15 @@
     <div class="frame masthead-inner">
       <a class="mast-brand" href="#/" id="navBrandLink">
         <span class="seal-mark" aria-hidden="true">欲</span>
-        <span class="mast-wordmark">LETEYU</span>
-        <span class="mast-issue">VOL. 2026</span>
+        <span class="mast-wordmark">BOYUAN WANG</span>
+        <span class="mast-issue">AI APP ENG.</span>
       </a>
 
       <nav class="mast-nav" aria-label="Primary">
-        <a href="#index" data-nav-anchor="index"><span>01</span>Essays</a>
-        <a href="#works" data-nav-anchor="works"><span>02</span>Works</a>
-        <a href="#colophon" data-nav-anchor="colophon"><span>03</span>Colophon</a>
+        <a href="#featured" data-nav-anchor="featured"><span>01</span>Architecture</a>
+        <a href="#index" data-nav-anchor="index"><span>02</span>Essays</a>
+        <a href="#works" data-nav-anchor="works"><span>03</span>Works</a>
+        <a href="#profile" data-nav-anchor="profile"><span>04</span>Profile</a>
       </nav>
 
       <div class="mast-controls">
@@ -61,46 +62,46 @@
     <section class="hero-spread" id="top">
       <div class="hero-left">
         <div class="kicker-row">
-          <span class="kicker">PERSONAL MONOGRAPH &amp; ENGINEERING NOTES</span>
+          <span class="kicker">AI APPLICATION ENGINEERING · SYSTEMS &amp; OBSERVABILITY</span>
           <span class="kicker-num" id="liveClock">UTC+8 --:--</span>
         </div>
 
         <h1 class="display-title">
-          Small software,<br>
-          honest engineering.
+          Local LLM serving,<br>
+          observable by design.
         </h1>
 
         <blockquote class="poetic-couplet">
-          “On the empty mountain no one is seen, yet voices echo. Late sunlight enters the deep woods, and shines once more on green moss.”
+          Building end-to-end AI application platforms: CUDA-accelerated <code>llama.cpp</code> inference, FastAPI OpenAI-compatible SSE gateways, decoupled Skill Runners, and four-layer Prometheus/Grafana observability.
         </blockquote>
       </div>
 
-      <aside class="hero-right" aria-label="Author profile">
+      <aside class="hero-right" aria-label="Engineer dossier">
         <div class="author-card">
           <div class="author-head">
-            <img class="author-portrait" src="./images/avatar-256.jpg" alt="leteyu" width="56" height="56">
+            <img class="author-portrait" src="./images/avatar-256.jpg" alt="Boyuan Wang" width="56" height="56">
             <div>
-              <div class="author-name">leteyu <span class="author-en">/ 欲</span></div>
-              <div class="author-role">Android · HarmonyOS NEXT · Static Web</div>
+              <div class="author-name">Boyuan Wang <span class="author-en">/ 王博源</span></div>
+              <div class="author-role">Target: AI Application Developer · Shanxi, CN</div>
             </div>
           </div>
 
           <p class="author-note">
-            Independent developer building local-first mobile apps and zero-dependency web tools. Field notes on real bugs, native APIs, and rendering craft.
+            Network Engineering undergraduate with a Cloud Computing background. Focused on containerized model serving, Agent/Skill orchestration, GPU telemetry, and lightweight local-first tools.
           </p>
 
           <dl class="author-spec">
             <div>
-              <dt>ESSAYS</dt>
-              <dd id="postCountStat">05</dd>
+              <dt>INFERENCE</dt>
+              <dd>LLAMA.CPP</dd>
             </div>
             <div>
-              <dt>WORKS</dt>
-              <dd>04</dd>
+              <dt>GATEWAY</dt>
+              <dd>FASTAPI</dd>
             </div>
             <div>
-              <dt>STACK</dt>
-              <dd>ZERO-BUILD</dd>
+              <dt>MONITORING</dt>
+              <dd>PROM+GRAF</dd>
             </div>
           </dl>
 
@@ -114,31 +115,34 @@
       </aside>
     </section>
 
-    <!-- Featured Essay Spread + Bespoke Technical Blueprint SVG -->
-    <section class="spread-section" aria-label="Featured essay">
+    <!-- Featured Architecture Case Study (Interview Centerpiece) -->
+    <section class="spread-section" id="featured" aria-label="Featured system architecture">
       <div class="section-bar">
-        <span class="sec-label">FEATURED ESSAY</span>
+        <div class="sec-title-group">
+          <span class="sec-num">01</span>
+          <h2 class="sec-heading">Flagship Architecture</h2>
+        </div>
         <span class="sec-meta" id="featuredDateMeta">2026.12.23</span>
       </div>
 
       <div class="featured-spread" id="featuredMount">
-        <!-- Rendered by app.js -->
+        <!-- Rendered by app.js with bespoke 4-layer architecture schematic SVG -->
       </div>
     </section>
 
-    <!-- Article Catalog / Ledger -->
+    <!-- Technical Essay Index -->
     <section class="spread-section" id="index" aria-labelledby="indexHeading">
       <div class="section-bar">
         <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-heading" id="indexHeading">Essay Index</h2>
+          <span class="sec-num">02</span>
+          <h2 class="sec-heading" id="indexHeading">Engineering Essays</h2>
         </div>
-        <div class="cat-filter" id="catTabs" role="tablist" aria-label="Filter essays by category"></div>
+        <div class="cat-filter" id="catTabs" role="tablist" aria-label="Filter essays by topic"></div>
       </div>
 
       <div class="catalog-head" aria-hidden="true">
         <span>NO.</span>
-        <span>TITLE &amp; SUMMARY</span>
+        <span>TITLE &amp; TECHNICAL TAKEAWAY</span>
         <span>TOPIC</span>
         <span>DATE</span>
       </div>
@@ -152,7 +156,7 @@
     <section class="spread-section" id="works" aria-labelledby="worksHeading">
       <div class="section-bar">
         <div class="sec-title-group">
-          <span class="sec-num">02</span>
+          <span class="sec-num">03</span>
           <h2 class="sec-heading" id="worksHeading">Selected Works</h2>
         </div>
         <a class="bar-link" href="https://github.com/leteyu?tab=repositories" target="_blank" rel="noopener noreferrer">All Repositories ↗</a>
@@ -162,78 +166,99 @@
         <article class="spec-cell">
           <div class="spec-top">
             <span class="spec-idx">W—01</span>
-            <span class="spec-ver">ANDROID v5.0.3 · HARMONY v3.4.3</span>
+            <span class="spec-ver">FASTAPI · LLAMA.CPP · PROMETHEUS</span>
           </div>
-          <h3 class="spec-title">Chadianwangle</h3>
-          <p class="spec-desc">Read-only Chaoxing coursework &amp; exam reminder. Native Java + offline WebView on Android (174 KB) and ArkTS on HarmonyOS NEXT. Same-kernel WebView sync eliminates repeated 9010 blocks; zero backend.</p>
+          <h3 class="spec-title">Local LLM Platform &amp; Observability Stack</h3>
+          <p class="spec-desc">Containerized Qwen3.5-4B (GGUF) serving on CUDA (:8010), FastAPI OpenAI-compatible SSE gateway, decoupled Skill Runner (:8020) for analytics &amp; Word/HTML reports, plus 4-exporter Prometheus/Grafana monitoring with SMTP alerts and <code>diagnose.sh</code>.</p>
           <div class="spec-links">
-            <a class="u-link is-strong" href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">Website ↗</a>
-            <a class="u-link" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">APK Mirror</a>
-            <a class="u-link" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="u-link is-strong u-link-btn" type="button" data-open-post="local-llm-gateway-llama-cpp">Architecture Note →</button>
+            <button class="u-link u-link-btn" type="button" data-open-post="four-layer-llm-observability">Observability Note</button>
           </div>
         </article>
 
         <article class="spec-cell">
           <div class="spec-top">
             <span class="spec-idx">W—02</span>
-            <span class="spec-ver">CANVAS · ZERO-UPLOAD</span>
+            <span class="spec-ver">PYTHON · LOCAL LLM AGENT</span>
           </div>
-          <h3 class="spec-title">AppGallery Screenshot Studio v2</h3>
-          <p class="spec-desc">Static browser utility for cropping and formatting app store screenshots via local HTML5 Canvas. Full aspect-ratio control without uploading private captures to third-party servers.</p>
+          <h3 class="spec-title">MiniCPM Agent Stack</h3>
+          <p class="spec-desc">On-device LLM agent orchestration platform written in Python for testing local model tool calling, skill routing, and offline execution loops.</p>
           <div class="spec-links">
-            <a class="u-link is-strong" href="https://leteyu.github.io/appgallery-screenshot-studio/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
-            <a class="u-link" href="https://github.com/leteyu/appgallery-screenshot-studio-v2" target="_blank" rel="noopener noreferrer">Source</a>
+            <a class="u-link is-strong" href="https://github.com/leteyu/minicpm-agent-stack" target="_blank" rel="noopener noreferrer">Repository ↗</a>
           </div>
         </article>
 
         <article class="spec-cell">
           <div class="spec-top">
             <span class="spec-idx">W—03</span>
-            <span class="spec-ver">STATIC WEB · JS</span>
+            <span class="spec-ver">ANDROID v5.0.3 · HARMONY v3.4.3</span>
           </div>
-          <h3 class="spec-title">Computer Networks Review (jsjwl)</h3>
-          <p class="spec-desc">Offline study guide, chapter drills, and mock exams covering Chapters 1–6 of Computer Networks (9th Ed.), built as a zero-dependency static site.</p>
+          <h3 class="spec-title">Chadianwangle</h3>
+          <p class="spec-desc">Read-only Chaoxing coursework &amp; exam reminder. Native Java + offline WebView on Android (174 KB) and ArkTS on HarmonyOS NEXT; same-kernel WebView sync eliminates repeated 9010 blocks.</p>
           <div class="spec-links">
-            <a class="u-link is-strong" href="https://github.com/leteyu/jsjwl" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+            <a class="u-link is-strong" href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+            <a class="u-link" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">Source</a>
           </div>
         </article>
 
         <article class="spec-cell">
           <div class="spec-top">
             <span class="spec-idx">W—04</span>
-            <span class="spec-ver">PYTHON · LOCAL LLM</span>
+            <span class="spec-ver">CANVAS · ZERO-UPLOAD WEB</span>
           </div>
-          <h3 class="spec-title">MiniCPM Agent Stack</h3>
-          <p class="spec-desc">Local LLM agent orchestration stack built in Python for experimenting with on-device tool calling and offline inference pipelines.</p>
+          <h3 class="spec-title">AppGallery Screenshot Studio v2</h3>
+          <p class="spec-desc">Zero-upload browser utility using local HTML5 Canvas to crop and export store-compliant screenshots across arbitrary aspect ratios.</p>
           <div class="spec-links">
-            <a class="u-link is-strong" href="https://github.com/leteyu/minicpm-agent-stack" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+            <a class="u-link is-strong" href="https://leteyu.github.io/appgallery-screenshot-studio/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
+            <a class="u-link" href="https://github.com/leteyu/appgallery-screenshot-studio-v2" target="_blank" rel="noopener noreferrer">Source</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Colophon / Engineering Principles -->
-    <section class="spread-section" id="colophon" aria-labelledby="colophonHeading">
+    <!-- Profile: Skills Matrix + Education & Honors -->
+    <section class="spread-section" id="profile" aria-labelledby="profileHeading">
       <div class="section-bar">
         <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-heading" id="colophonHeading">Colophon</h2>
+          <span class="sec-num">04</span>
+          <h2 class="sec-heading" id="profileHeading">Technical Profile &amp; Education</h2>
         </div>
-        <span class="sec-meta">PRINCIPLES</span>
+        <span class="sec-meta">CURRICULUM VITAE</span>
       </div>
 
-      <div class="colophon-grid">
-        <div class="colo-item">
-          <span class="colo-k">I. Local-First</span>
-          <p>Skip the backend whenever the device can own the state. No user tracking, no credential hosting, and standard JSON export for clean migration.</p>
+      <div class="skills-grid">
+        <div class="skill-col">
+          <span class="colo-k">I. LLM Inference &amp; Serving</span>
+          <p>Local deployment of GGUF quantized models via <code>llama.cpp</code> (CUDA), tuning context length, concurrency, and sampling. FastAPI OpenAI-compatible APIs with async SSE streaming.</p>
         </div>
-        <div class="colo-item">
-          <span class="colo-k">II. Restraint in Dependencies</span>
-          <p>Call native platform APIs directly (AlarmManager, ReminderAgent, linear haptics). Ship static web pages with zero bundlers and zero external CDNs.</p>
+        <div class="skill-col">
+          <span class="colo-k">II. AI App &amp; Gateway</span>
+          <p>Python backend development with FastAPI: unified auth, request forwarding, routing, and decoupled Agent / Skill Runner orchestration for analytics and document generation.</p>
         </div>
-        <div class="colo-item">
-          <span class="colo-k">III. Verify on Hardware</span>
-          <p>Debug transitions frame by frame at 60fps, inspect live network traces, and test touch behavior on physical phones before shipping.</p>
+        <div class="skill-col">
+          <span class="colo-k">III. Full-Stack Observability</span>
+          <p>Docker Compose stacks for Prometheus, Grafana (declarative Provisioning), and Node / cAdvisor / NVIDIA GPU / Blackbox Exporters, paired with SMTP alerts and <code>diagnose.sh</code>.</p>
+        </div>
+        <div class="skill-col">
+          <span class="colo-k">IV. Linux &amp; GPU Infra</span>
+          <p>Linux server operations, Docker container network isolation, NVIDIA GPU scheduling, and VRAM bottleneck diagnostics under concurrent inference workloads.</p>
+        </div>
+      </div>
+
+      <div class="edu-ledger">
+        <div class="edu-row">
+          <span class="edu-date">2026.09 — PRESENT</span>
+          <div class="edu-body">
+            <strong>Jinzhong College of Information</strong> · B.Eng. in Network Engineering
+            <p>2026 “Shuangti Cup” University Skills Application Excellence Award</p>
+          </div>
+        </div>
+        <div class="edu-row">
+          <span class="edu-date">2023.10 — 2026.10</span>
+          <div class="edu-body">
+            <strong>Shanxi Polytechnic College</strong> · Cloud Computing Technology &amp; Applications
+            <p>National College Computer Design Competition — Second Prize</p>
+          </div>
         </div>
       </div>
     </section>
@@ -277,7 +302,7 @@
     <div class="frame footer-inner">
       <div class="footer-left">
         <span class="seal-mark is-sm" aria-hidden="true">欲</span>
-        <span>© 2026 LETEYU · ZERO-BUILD STATIC · GITHUB PAGES</span>
+        <span>© 2026 BOYUAN WANG (LETEYU) · ZERO-BUILD STATIC · GITHUB PAGES</span>
       </div>
       <div class="footer-right">
         <a href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -292,7 +317,7 @@
     <div class="cmd-sheet" role="dialog" aria-modal="true" aria-label="Quick index">
       <div class="cmd-input-bar">
         <span class="cmd-prompt">/</span>
-        <input id="cmdInput" type="search" placeholder="Search essays, topics, works, or actions…" autocomplete="off" enterkeyhint="go">
+        <input id="cmdInput" type="search" placeholder="Search essays, architecture notes, works, or actions…" autocomplete="off" enterkeyhint="go">
         <kbd>ESC</kbd>
       </div>
       <div class="cmd-list" id="cmdResults" role="listbox"></div>

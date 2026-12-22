@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LETEYU — Archival Swiss Editorial Blog Runtime
+   Boyuan Wang (leteyu) — Archival Swiss Editorial Blog Runtime
    Zero Dependencies · Hash Router · Auto TOC · Instant ⌘K Index
    ========================================================================== */
 (function () {
@@ -29,10 +29,7 @@
     });
   }
 
-  /* 2. Telemetry & Clock */
-  const postCountStat = document.getElementById("postCountStat");
-  if (postCountStat) postCountStat.textContent = String(posts.length).padStart(2, "0");
-
+  /* 2. Clock */
   const liveClock = document.getElementById("liveClock");
   function updateClock() {
     if (!liveClock) return;
@@ -50,29 +47,42 @@
     return String(d).replace(/-/g, ".");
   }
 
-  /* 3. Featured Spread + Bespoke Architectural Blueprint SVG */
+  /* 3. Featured Flagship Architecture Spread + 4-Layer Blueprint SVG */
   const featuredMount = document.getElementById("featuredMount");
   const featuredDateMeta = document.getElementById("featuredDateMeta");
 
   const BLUEPRINT_SVG =
-    '<svg class="blueprint-svg" viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Same-kernel WebView sync architecture diagram">' +
-      '<rect x="10" y="16" width="112" height="58" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>' +
-      '<text x="22" y="39" fill="currentColor" font-family="ui-monospace,monospace" font-size="10" opacity="0.6">01 · CLIENT</text>' +
-      '<text x="22" y="58" fill="currentColor" font-size="12" font-weight="600">UI / Sync Queue</text>' +
-      '<line x1="122" y1="45" x2="158" y2="45" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>' +
-      '<rect x="158" y="16" width="128" height="114" stroke="var(--seal)" stroke-width="1.2"/>' +
-      '<text x="170" y="39" fill="var(--seal)" font-family="ui-monospace,monospace" font-size="10">02 · SAME KERNEL</text>' +
-      '<text x="170" y="58" fill="currentColor" font-size="12" font-weight="600">WebView / ArkWeb</text>' +
-      '<line x1="170" y1="74" x2="274" y2="74" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 3"/>' +
-      '<text x="170" y="94" fill="currentColor" font-family="ui-monospace,monospace" font-size="10" opacity="0.72">Shared CookieJar</text>' +
-      '<text x="170" y="112" fill="currentColor" font-family="ui-monospace,monospace" font-size="10" opacity="0.72">Unified TLS / UA</text>' +
-      '<line x1="286" y1="73" x2="318" y2="73" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>' +
-      '<rect x="318" y="44" width="92" height="58" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>' +
-      '<text x="328" y="67" fill="currentColor" font-family="ui-monospace,monospace" font-size="10" opacity="0.6">03 · HTTPS</text>' +
-      '<text x="328" y="86" fill="currentColor" font-size="12" font-weight="600">Official API</text>' +
-      '<path d="M222 130 V168 H66 V74" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"/>' +
-      '<circle cx="222" cy="168" r="3" fill="var(--seal)"/>' +
-      '<text x="76" y="186" fill="currentColor" font-family="ui-monospace,monospace" font-size="10" opacity="0.68">9010 CIRCUIT BREAKER → OFFICIAL VERIFY PAGE</text>' +
+    '<svg class="blueprint-svg" viewBox="0 0 430 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Local LLM AI Platform and Four-Layer Observability Architecture">' +
+      /* Layer 1: App Clients */
+      '<rect x="10" y="12" width="116" height="58" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>' +
+      '<text x="20" y="32" fill="currentColor" font-family="ui-monospace,monospace" font-size="9.5" opacity="0.6">01 · AI APPS</text>' +
+      '<text x="20" y="50" fill="currentColor" font-size="11.5" font-weight="600">Web / API / Mobile</text>' +
+      '<line x1="126" y1="41" x2="154" y2="41" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>' +
+      /* Layer 2: FastAPI Gateway */
+      '<rect x="154" y="12" width="118" height="58" stroke="var(--seal)" stroke-width="1.2"/>' +
+      '<text x="164" y="32" fill="var(--seal)" font-family="ui-monospace,monospace" font-size="9.5">02 · GATEWAY</text>' +
+      '<text x="164" y="50" fill="currentColor" font-size="11.5" font-weight="600">FastAPI + SSE</text>' +
+      /* Arrows to Core Services */
+      '<line x1="272" y1="30" x2="302" y2="30" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>' +
+      '<path d="M272 52 H286 V100 H302" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>' +
+      /* Layer 3A: llama.cpp */
+      '<rect x="302" y="10" width="118" height="48" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>' +
+      '<text x="312" y="29" fill="currentColor" font-family="ui-monospace,monospace" font-size="9.5" opacity="0.65">llama.cpp :8010</text>' +
+      '<text x="312" y="46" fill="currentColor" font-size="11" font-weight="600">Qwen3.5-4B CUDA</text>' +
+      /* Layer 3B: Skill Runner */
+      '<rect x="302" y="76" width="118" height="48" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>' +
+      '<text x="312" y="95" fill="currentColor" font-family="ui-monospace,monospace" font-size="9.5" opacity="0.65">Runner :8020</text>' +
+      '<text x="312" y="112" fill="currentColor" font-size="11" font-weight="600">Analytics &amp; Docs</text>' +
+      /* Layer 4: Full-Stack Observability */
+      '<rect x="10" y="152" width="410" height="72" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="1"/>' +
+      '<text x="22" y="173" fill="var(--seal)" font-family="ui-monospace,monospace" font-size="9.5">04 · OBSERVABILITY &amp; OPS (DOCKER COMPOSE)</text>' +
+      '<text x="22" y="193" fill="currentColor" font-size="11.5" font-weight="600">Prometheus + Grafana Provisioning + SMTP + diagnose.sh</text>' +
+      '<text x="22" y="211" fill="currentColor" font-family="ui-monospace,monospace" font-size="9.5" opacity="0.68">Exporters: Node · cAdvisor · NVIDIA GPU · Blackbox · /metrics</text>' +
+      /* Telemetry Dashed Links */
+      '<line x1="213" y1="70" x2="213" y2="152" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="3 3"/>' +
+      '<line x1="361" y1="124" x2="361" y2="152" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="3 3"/>' +
+      '<circle cx="213" cy="152" r="2.8" fill="var(--seal)"/>' +
+      '<circle cx="361" cy="152" r="2.8" fill="var(--seal)"/>' +
     '</svg>';
 
   function renderFeatured() {
@@ -82,16 +92,16 @@
 
     featuredMount.innerHTML =
       '<div class="feat-copy">' +
-        '<div class="feat-kicker">NO. 01 / ' + esc(f.category.toUpperCase()) + '</div>' +
+        '<div class="feat-kicker">CASE STUDY / ' + esc(f.category.toUpperCase()) + '</div>' +
         '<h2 class="feat-title" data-open-post="' + esc(f.slug) + '">' + esc(f.title) + '</h2>' +
         '<p class="feat-summary">' + esc(f.summary) + '</p>' +
         '<div class="feat-foot">' +
           '<div class="feat-tags">' + f.tags.map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join("") + '</div>' +
-          '<button class="feat-read-btn" type="button" data-open-post="' + esc(f.slug) + '">Read Essay →</button>' +
+          '<button class="feat-read-btn" type="button" data-open-post="' + esc(f.slug) + '">Read Architecture →</button>' +
         '</div>' +
       '</div>' +
       '<div class="blueprint-plate" data-open-post="' + esc(f.slug) + '">' +
-        '<div class="bp-caption"><span>FIG. 01 — ARCHITECTURE SCHEMATIC</span><span>9010-SAFE</span></div>' +
+        '<div class="bp-caption"><span>FIG. 01 — 4-LAYER PLATFORM TOPOLOGY</span><span>CUDA · DOCKER</span></div>' +
         BLUEPRINT_SVG +
       '</div>';
   }
@@ -218,7 +228,7 @@
         (next ? '<button class="pager-btn is-next" type="button" data-open-post="' + esc(next.slug) + '"><span>NEXT →</span><strong>' + esc(next.title) + '</strong></button>' : '<div></div>');
     }
 
-    document.title = post.title + " · LETEYU";
+    document.title = post.title + " · Boyuan Wang";
     if (pushHash && window.location.hash !== "#/post/" + slug) {
       window.location.hash = "#/post/" + slug;
     }
@@ -234,7 +244,7 @@
       readProgress.classList.remove("is-visible");
       readProgress.style.transform = "scaleX(0)";
     }
-    document.title = "LETEYU — Engineering Notes & Personal Journal";
+    document.title = "Boyuan Wang (leteyu) — AI Application Engineering & Systems Journal";
     if (pushHash && window.location.hash.indexOf("#/post/") === 0) {
       history.replaceState(null, "", "#/");
     }
@@ -295,8 +305,8 @@
   const cmdOpenBtn = document.getElementById("cmdOpenBtn");
 
   const STATIC_CMDS = [
+    { label: "MiniCPM Agent Stack (Python)", meta: "WORK", href: "https://github.com/leteyu/minicpm-agent-stack" },
     { label: "Chadianwangle — Official Website", meta: "WORK", href: "https://leteyu.github.io/cha-dian-wang-le/" },
-    { label: "Chadianwangle — Android v5.0.3 APK Mirror", meta: "174 KB", href: "https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" },
     { label: "AppGallery Screenshot Studio v2", meta: "WORK", href: "https://leteyu.github.io/appgallery-screenshot-studio/" },
     { label: "GitHub Profile (@leteyu)", meta: "LINK", href: "https://github.com/leteyu" },
     { label: "Toggle Paper / Ink Theme", meta: "THEME", action: "toggleTheme" }
