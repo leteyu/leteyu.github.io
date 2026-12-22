@@ -1,160 +1,267 @@
-<!DOCTYPE html><html class="appearance-auto" lang="en"><head><meta charset="UTF-8"><title>欲's blog</title><meta name="description" content="空山不见人，但闻人语响。返景入深林，复照青苔上"><meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, initial-scale=1"><!-- Google Analytics --><!-- End Google Analytics -->
-<!-- Baidu Analytics --><!-- End Baidu Analytics --><link rel="icon" href="/images/favicon.ico"><link rel="stylesheet" href="/style/common/bulma.css"><link rel="stylesheet" href="/style/base.css"><link rel="stylesheet" href="/style/common/helper.css"><script src="/js/common.js"></script><link rel="stylesheet" href="/style/widget-post-list.css"><meta name="generator" content="Hexo 6.3.0"></head><body class="is-flex is-flex-direction-column"><header class="header-widget is-flex-shrink-0 is-hidden-mobile"><div class="container is-fullhd is-flex is-justify-content-space-between is-align-items-center is-full-height"><section class="is-hidden-mobile is-flex-shrink-0"><h2><a href="/">欲's blog</a></h2></section><h3 class="is-hidden-mobile is-family-serif is-full-height is-flex is-align-items-center is-flex-shrink-0"></h3><aside class="is-flex-shrink-0"><h3 class="is-inline-block"><a href="/">Home</a></h3><h3 class="is-inline-block"><a target="_blank" rel="noopener" href="https://space.bilibili.com/674804368?spm_id_from=333.1007.0.0">about me</a></h3><h3 class="is-inline-block"><a href="/archives">Archives</a></h3></aside></div></header><header class="is-flex header-widget is-flex-shrink-0 is-align-items-center is-justify-content-center is-hidden-tablet"><h3 class="is-inline-block"><a href="/">Home</a></h3><h3 class="is-inline-block"><a target="_blank" rel="noopener" href="https://space.bilibili.com/674804368?spm_id_from=333.1007.0.0">about me</a></h3><h3 class="is-inline-block"><a href="/archives">Archives</a></h3></header><main><article class="post-container is-flex is-justify-content-center section container is-max-widescreen pt-4 px-2"><div class="columns is-variable is-1-tablet is-3-desktop-only is-2-widescreen is-full-width"><section class="column"><article class="post-item-card"><header class="is-relative is-flex"><div class="post-cover-backdrop is-hidden"><img src="https://imgconvert.csdnimg.cn/aHR0cHM6Ly9hdmF0YXIuY3Nkbi5uZXQvNy83L0IvMV9yYWxmX2h4MTYzY29tLmpwZw" alt="loading.."></div><a class="post-cover-link has-text-centered skeleton" href="/2023/10/08/%E5%AD%A6%E4%BC%9Amd%E8%AF%AD%E6%B3%95/"><img class="post-cover-img js-img-fadeIn" src="https://imgconvert.csdnimg.cn/aHR0cHM6Ly9hdmF0YXIuY3Nkbi5uZXQvNy83L0IvMV9yYWxmX2h4MTYzY29tLmpwZw" alt="loading.." data-backdrop="true"></a></header><section class="content post-card-content p-4 pb-5"><time class="has-text-grey" datetime="2023-10-08T02:39:26.753Z">2023-10-08</time><p class="is-flex-grow-2 mt-2">@TOC
-你好！ 这是你第一次使用 Markdown编辑器 所展示的欢迎页。如果你想学习如何使用Markdown编辑器, 可以仔细阅读这篇文章，了解一下Markdown的基本语法知识。
-新的改变我们对Markdown编辑器进行了一些功能拓展与语法支持，除了标准的Markdown编辑器功能，我们增加了如下几点新功能，帮助你用它写博客：
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" id="themeColorMeta" content="#07080A">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07080A">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8F7F4">
+  <title>欲 · leteyu — 个人博客与工程笔记</title>
+  <meta name="description" content="欲（leteyu）的个人博客：记录 Android、HarmonyOS NEXT、渲染优化与本地优先工具的真实工程实践。">
+  <link rel="canonical" href="https://leteyu.github.io/">
+  <link rel="icon" href="./images/favicon.ico">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("leteyu-blog-theme"); } catch (e) {}
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.getElementById("themeColorMeta");
+      if (meta) meta.setAttribute("content", theme === "light" ? "#F8F7F4" : "#07080A");
+    })();
+  </script>
+</head>
+<body>
+  <!-- Subtle Atmospheric Backdrop (Pure CSS, Zero Canvas Overhead) -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
 
-全新的界面设计 ，将会带来全新的写作体验；
-在创作中心设置你喜爱的代码高亮样式，Markdown 将代码片显示选择的高亮样式 进行展示；
-增加了 图片拖拽 功能，你可以将本地的图片直接拖拽到编辑区域直接展示；
-全新的 KaTeX数学公式 语法；
-增加了支持甘特图的mermaid语法^1 功能；
-增加了 多屏幕编辑 Markdown文章功能；
-增加..</p><a class="button is-default mt-2 has-text-weight-semibold" href="/2023/10/08/%E5%AD%A6%E4%BC%9Amd%E8%AF%AD%E6%B3%95/">Read more</a></section></article><article class="post-item-card"><section class="content post-card-content p-4 pb-5"><h2 class="mt-4 mb-0 is-family-serif"><a href="/2023/10/08/hello-world/">Hello World</a></h2><time class="has-text-grey" datetime="2023-10-07T16:07:13.937Z">2023-10-08</time><p class="is-flex-grow-2 mt-2">Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troubleshooting or you can ask me on GitHub.
-Quick StartCreate a new post1$ hexo new &amp;quot;My New Post&amp;quot;
+  <!-- Reading Progress Bar (visible in Article Reader) -->
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
 
-More info: Writing
-Run server1$ hexo server
+  <!-- Floating Frosted Glass Pill Navbar -->
+  <header class="nav-shell">
+    <nav class="nav-pill" aria-label="主导航">
+      <a class="nav-brand" href="#/" id="navBrandLink">
+        <img src="./images/avatar-256.jpg" alt="欲" width="24" height="24">
+        <span class="nav-name">欲</span>
+        <span class="nav-sep">/</span>
+        <span class="nav-handle">leteyu</span>
+      </a>
 
-More info: Server
-Generate static files1$ hexo genera..</p><a class="button is-default mt-2 has-text-weight-semibold" href="/2023/10/08/hello-world/">Read more</a></section></article></section><aside class="column is-hidden-mobile is-4-tablet is-3-widescreen"><style>.search-widget .search-input {
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--second-text-color);
-}
-.search-widget .search-content {
-    position: absolute;
-    left: 0;
-    top: calc(100% - 3px);
-    z-index: 2;
+      <div class="nav-links">
+        <a href="#posts" data-nav-anchor="posts">文章</a>
+        <a href="#projects" data-nav-anchor="projects">作品</a>
+        <a href="#about" data-nav-anchor="about">关于</a>
+      </div>
 
-    width: 100%;
-    height: 0;
-    max-height: 550px;
+      <div class="nav-tools">
+        <button class="cmd-trigger" id="cmdOpenBtn" type="button" aria-label="搜索文章与命令">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          <span class="cmd-label">搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换深浅主题" title="切换深浅主题">
+          <svg class="ic-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
 
-    overflow: auto;
-    box-sizing: border-box;
+  <!-- Main Home View -->
+  <main class="page-wrap" id="homeView">
+    <!-- Editorial Hero -->
+    <section class="hero" id="top">
+      <div class="hero-top-row">
+        <div class="avatar-ring">
+          <img src="./images/avatar-256.jpg" alt="欲的头像" width="64" height="64">
+        </div>
+        <div class="hero-status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>持续构建 · 本地优先与原生工具</span>
+        </div>
+      </div>
 
-    background: var(--top-bar-bg-color);
-    backdrop-filter: blur(var(--backdropFilter));
-    -webkit-backdrop-filter: blur(var(--backdropFilter));
+      <h1 class="hero-title">
+        欲的工程笔记与个人博客
+      </h1>
 
-    border-bottom-left-radius: var(--borderRadius);
-    border-bottom-right-radius: var(--borderRadius);
-    box-shadow: 0 12px 15px rgba(0, 0, 0, 0.08);
-}
+      <p class="hero-quote">
+        「空山不见人，但闻人语响。返景入深林，复照青苔上。」
+      </p>
 
-.search-widget .search-content a:hover h5 {
-    color: #3273dc!important;
-}
-</style><main class="aside-card-container search-widget is-relative"><label for="searchInput"><div class="is-flex px-4" id="searchButton"><i class="iconfont icon--search1 mr-1"></i><input class="search-input is-flex-grow-1" id="searchInput" placeholder="Search everything.."></div></label><section class="search-content content" id="searchContent"></section></main><script>var searchDatabase = []
-var searchInputEl = document.getElementById('searchInput')
-var searchButtonEl = document.getElementById('searchButton')
-var searchResultEl = document.getElementById('searchContent')
+      <p class="hero-desc">
+        这里记录我在 <strong>Android</strong>、<strong>HarmonyOS NEXT</strong> 与 <strong>纯静态 Web</strong> 上的具体工程实践——不写空话，只记录用了什么技术、踩了什么坑、解决了什么问题。
+      </p>
 
-searchInputEl.oninput = function (evt) {
-    var searchValue = evt.srcElement.value
-    var haveSearchValue = Boolean(searchValue.trim())
-    if (!haveSearchValue) {
-        searchResultEl.style.height = 0
-        searchResultEl.innerHTML = null
-        return
-    }
+      <div class="hero-meta-bar">
+        <div class="hero-links">
+          <a class="chip-link is-accent" href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="chip-link" href="https://space.bilibili.com/674804368" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
+          <a class="chip-link" href="https://gitee.com/desire-to-meet" target="_blank" rel="noopener noreferrer">Gitee ↗</a>
+          <a class="chip-link" href="https://blog.csdn.net/emmmmmmmmmemmmmm" target="_blank" rel="noopener noreferrer">CSDN ↗</a>
+        </div>
+        <div class="hero-telemetry">
+          <span id="postCountStat">5 篇文章</span>
+          <span class="sep">·</span>
+          <span id="liveClock">--:--</span>
+        </div>
+      </div>
+    </section>
 
-    var searchResults = searching(searchValue)
+    <!-- Featured Essay Card (Interactive Spotlight + 3D Subtle Tilt) -->
+    <section class="block" aria-label="精选文章">
+      <div class="block-head">
+        <span class="eyebrow">FEATURED ESSAY</span>
+        <span class="mono-dim">最新深度记录</span>
+      </div>
+      <div id="featuredMount"></div>
+    </section>
 
-    if (searchResults.length > 0) {
-        renderSearchResults(searchResults)
-    }
-}
+    <!-- Blog Articles Feed -->
+    <section class="block" id="posts" aria-labelledby="postsHeading">
+      <div class="block-head">
+        <h2 class="block-title" id="postsHeading">全部文章</h2>
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="文章分类筛选">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
 
-function renderSearchResults(results) {
-    searchResultEl.innerHTML = null
-    var fragment = document.createDocumentFragment()
+      <div class="post-feed" id="postFeed">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
 
-    results.forEach(function (item) {
-        var link = document.createElement('a')
-        var title = document.createElement('h5')
-        var content = document.createElement('p')
+    <!-- Selected Projects Bento Grid -->
+    <section class="block" id="projects" aria-labelledby="projectsHeading">
+      <div class="block-head">
+        <h2 class="block-title" id="projectsHeading">开源作品</h2>
+        <a class="text-link" href="https://github.com/leteyu?tab=repositories" target="_blank" rel="noopener noreferrer">全部仓库 ↗</a>
+      </div>
 
-        title.className = 'mb-1'
-        title.innerText = item.title
-        content.innerText = item.content
+      <div class="bento-grid">
+        <article class="bento-card bento-wide spotlight-card">
+          <div class="bento-top">
+            <span class="pill-green">● 主力维护</span>
+            <span class="mono-dim">Android v5.0.3 · HarmonyOS NEXT v3.4.3</span>
+          </div>
+          <h3>差点忘了 · cha-dian-wang-le-app</h3>
+          <p>学习通只读同步与本机提醒工具。Android 为原生 Java + 离线 WebView（174 KB），HarmonyOS NEXT 为 ArkTS / ArkUI；单 WebView 同内核解决反复 9010，无服务端。</p>
+          <div class="bento-actions">
+            <a class="btn-primary-sm" href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
+            <a class="btn-ghost-sm" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">APK 加速下载</a>
+            <a class="btn-ghost-sm" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">源码</a>
+          </div>
+        </article>
 
-        link.href = item.link
-        link.appendChild(title)
-        link.appendChild(content)
-        link.className = 'p-4 is-block'
+        <article class="bento-card spotlight-card">
+          <div class="bento-top">
+            <span class="pill-muted">Canvas</span>
+            <span class="mono-dim">JavaScript</span>
+          </div>
+          <h3>应用截图工坊 v2</h3>
+          <p>纯静态本地 Canvas 截图裁剪工具，全尺寸全格式导出，不上传隐私截图。</p>
+          <div class="bento-actions">
+            <a class="btn-ghost-sm" href="https://leteyu.github.io/appgallery-screenshot-studio/" target="_blank" rel="noopener noreferrer">在线使用 ↗</a>
+            <a class="btn-ghost-sm" href="https://github.com/leteyu/appgallery-screenshot-studio-v2" target="_blank" rel="noopener noreferrer">源码</a>
+          </div>
+        </article>
 
-        fragment.appendChild(link)
-    })
+        <article class="bento-card spotlight-card">
+          <div class="bento-top">
+            <span class="pill-muted">静态站</span>
+            <span class="mono-dim">JavaScript</span>
+          </div>
+          <h3>计算机网络备考站</h3>
+          <p>谢希仁第 9 版第 1–6 章知识点梳理、章节刷题与模拟考试纯静态站点。</p>
+          <div class="bento-actions">
+            <a class="btn-ghost-sm" href="https://github.com/leteyu/jsjwl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
 
-    searchResultEl.appendChild(fragment)
-    searchResultEl.style.height = 'auto'
-}
+        <article class="bento-card bento-wide spotlight-card">
+          <div class="bento-top">
+            <span class="pill-muted">Local LLM</span>
+            <span class="mono-dim">Python</span>
+          </div>
+          <h3>MiniCPM Agent Stack</h3>
+          <p>面向本地端侧大模型的 Agent 编排与运行平台，支持离线环境下的工具调用实验。</p>
+          <div class="bento-actions">
+            <a class="btn-ghost-sm" href="https://github.com/leteyu/minicpm-agent-stack" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-function searching(inputText) {
-    var inputTexts = inputText.split(' ')
-    var searchResults = []
-    inputTexts.forEach(function (searchKey) {
-        var haveSearchValue = Boolean(searchKey.trim())
-        if (!haveSearchValue) return
+    <!-- About / Principles -->
+    <section class="block" id="about" aria-labelledby="aboutHeading">
+      <div class="block-head">
+        <h2 class="block-title" id="aboutHeading">关于与原则</h2>
+        <span class="mono-dim">PRINCIPLES</span>
+      </div>
 
-        var key = searchKey.toLowerCase()
+      <div class="about-card spotlight-card">
+        <div class="about-grid">
+          <div class="about-col">
+            <span class="about-k">01 · 本地优先</span>
+            <p>能留在设备本地解决的问题不建服务端，不收集用户数据，提供 JSON 导入导出保证可迁移性。</p>
+          </div>
+          <div class="about-col">
+            <span class="about-k">02 · 轻量化交付</span>
+            <p>客户端直接对接原生系统 API（AlarmManager、ReminderAgent、线性马达），Web 站点零构建、零外部 CDN。</p>
+          </div>
+          <div class="about-col">
+            <span class="about-k">03 · 交互有迹可循</span>
+            <p>动画只服务于空间连续性与操作反馈，逐帧排查首帧跳动与掉帧，尊重系统减弱动态效果设置。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        for (var entry of searchDatabase) {
-            var title = entry.getElementsByTagName('title')[0].textContent
-            var link = entry.getElementsByTagName('link')[0].getAttribute('href')
-            var contentWithTags = entry.getElementsByTagName('content')[0].textContent
-            var rawContent = contentWithTags.trim().replace(/<[^>]+>/g, '').toLowerCase()
+  <!-- Editorial Article Reader View (Hash Routed: #/post/<slug>) -->
+  <article class="reader-wrap" id="readerView" hidden aria-label="文章阅读">
+    <div class="reader-toolbar">
+      <button class="btn-ghost-sm" id="readerBackBtn" type="button">← 返回文章列表</button>
+      <button class="btn-ghost-sm" id="readerCopyBtn" type="button">复制链接</button>
+    </div>
 
-            var LENGTH = 80
-            var finalContent = ''
-            var contentLength = rawContent.length
-            var searchResultIdx = rawContent.indexOf(key)
+    <header class="reader-header">
+      <div class="reader-meta" id="readerMeta"></div>
+      <h1 class="reader-title" id="readerTitle"></h1>
+      <p class="reader-summary" id="readerSummary"></p>
+      <div class="reader-tags" id="readerTags"></div>
+    </header>
 
-            var startIdx = searchResultIdx - 20,
-                endIdx = startIdx + LENGTH
+    <div class="reader-body" id="readerBody"></div>
 
-            if (startIdx < 0) {
-                startIdx = 0
-                endIdx = 100
-            }
+    <nav class="reader-pager" id="readerPager" aria-label="上下篇导航"></nav>
+  </article>
 
-            endIdx > contentLength && (endIdx = contentLength)
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 欲 (leteyu) · 纯静态原生构建 · GitHub Pages</span>
+      <div class="footer-links">
+        <a href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">差点忘了</a>
+        <a href="#top" id="backToTopLink">顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
 
-            finalContent = rawContent.substring(startIdx, endIdx)
+  <!-- Instant Command Palette (⌘K — Zero Open Animation Delay) -->
+  <div class="cmd-backdrop" id="cmdOverlay" hidden>
+    <div class="cmd-box" role="dialog" aria-modal="true" aria-label="全局搜索与命令">
+      <div class="cmd-head">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        <input id="cmdInput" type="search" placeholder="搜索文章、标签、作品或操作…" autocomplete="off" enterkeyhint="go">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox"></div>
+    </div>
+  </div>
 
-            if (title.indexOf(key) > -1 || searchResultIdx > -1) {
-                searchResults.push({
-                    link: link,
-                    title: title,
-                    content: finalContent
-                })
-            }
-        }
-    })
-    return searchResults
-}
+  <!-- Subtle Copy Toast -->
+  <div class="toast-pill" id="toastPill" role="status" aria-live="polite" hidden>已复制文章链接</div>
 
-searchButtonEl.onclick = function () {
-    if (searchDatabase.length > 0) return;
-
-    fetch(window.location.href + '/search.xml').then(res => res.text()).then(res => {
-        var domparser = new DOMParser
-        var doc = domparser.parseFromString(res, 'application/xml')
-        searchDatabase = doc.getElementsByTagName('search')[0].children
-    })
-}</script><main class="aside-card-container profile-widget"><!-- todo: 使用取色工具动态阴影--><section class="is-flex is-flex-direction-column is-justify-content-center is-align-items-center"><section class="is-flex is-justify-content-center avatar is-clipped skeleton"><!-- debug images "https://api.ixiaowai.cn/gqapi/gqapi.php"--><img class="js-img-fadeIn" src="/images/avatar.png" alt="user avatar"></section><h3 class="user-name">欲</h3><blockquote class="has-text-centered is-relative"><span style="margin-bottom: 5px;">空山不见人，但闻人语响。返景入深林，复照青苔上</span></blockquote><address class="has-text-centered has-text-grey"><i class="iconfont icon-location" style="margin-right: 5px;"></i><span class="has-text-grey">In the dust</span></address></section><section class="sns-container is-flex is-justify-content-center is-align-items-center"><a title="twitter" target="_blank" rel="noopener nofollow" href="//twitter.com//"><i class="iconfont icon-twitter"></i></a><!-- Github--><a title="github" target="_blank" rel="noopener nofollow" href="//github.com/欲"><i class="iconfont icon-github"></i></a><!-- Ins--><a title="instagram" target="_blank" rel="noopener nofollow" href="//www.instagram.com//"><i class="iconfont icon-ins"></i></a><!-- RSS--><!-- 知乎--><!-- 领英--><!-- 脸书--><a title="facebook" target="_blank" rel="noopener nofollow" href="//www.facebook.com//"><i class="iconfont icon-tian7_facebook"></i></a></section></main><main class="aside-card-container recent-widget"><h3>Recent</h3><ul><li class="is-flex"><!-- change to element replace image placeholder--><img class="js-img-fadeIn" src="https://imgconvert.csdnimg.cn/aHR0cHM6Ly9hdmF0YXIuY3Nkbi5uZXQvNy83L0IvMV9yYWxmX2h4MTYzY29tLmpwZw" alt="cover"><!--else--><!--    div.post-img-placeholder--><section class="is-flex-grow-2"><p class="has-text-weight-semibold" style="line-height: 20px; font-size: 14px"><a href="/2023/10/08/%E5%AD%A6%E4%BC%9Amd%E8%AF%AD%E6%B3%95/">Title</a></p><time class="has-text-weight-semibold has-text-grey" datetime="2023-10-08T02:39:26.753Z">2023-10-08</time></section></li><li class="is-flex"><!-- change to element replace image placeholder--><img class="js-img-fadeIn" src="https://ui-avatars.com/api/?background=f5f5f5&amp;name=He" alt="cover"><!--else--><!--    div.post-img-placeholder--><section class="is-flex-grow-2"><p class="has-text-weight-semibold" style="line-height: 20px; font-size: 14px"><a href="/2023/10/08/hello-world/">Hello World</a></p><time class="has-text-weight-semibold has-text-grey" datetime="2023-10-07T16:07:13.937Z">2023-10-08</time></section></li></ul></main><main class="aside-card-container archives-widget"><h3>Archives</h3><section><ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/10/">October 2023</a><span class="archive-list-count">2</span></li></ul></section></main><main class="aside-card-container friend-widget"><h3>Friends</h3><section><a target="_blank" rel="noopener" href="https://space.bilibili.com/674804368?spm_id_from=333.1007.0.0"><span class="tag post-item-tag" style="margin-bottom: 5px;">bilibili</span></a><a target="_blank" rel="noopener" href="https://gitee.com/desire-to-meet"><span class="tag post-item-tag" style="margin-bottom: 5px;">Gitee</span></a><a target="_blank" rel="noopener" href="https://blog.csdn.net/emmmmmmmmmemmmmm?spm=1000.2115.3001.5343"><span class="tag post-item-tag" style="margin-bottom: 5px;">CSDN</span></a><a target="_blank" rel="noopener" href="https://github.com/dashboard"><span class="tag post-item-tag" style="margin-bottom: 5px;">Github</span></a></section></main></aside></div></article><script>$claudia.fadeInImage(null, $claudia.blurBackdropImg)
-
-window.addEventListener('resize', $claudia.throttle(function () {
-    var images = document.querySelectorAll('.js-img-fadeIn')
-
-    images.forEach($claudia.blurBackdropImg)
-}, 150))</script></main><footer class="is-flex is-flex-direction-column is-align-items-center is-flex-shrink-0 is-family-serif"><section class="sns-container"><a title="twitter" target="_blank" rel="noopener nofollow" href="//twitter.com//"><i class="iconfont icon-twitter"></i></a><!-- Github--><a title="github" target="_blank" rel="noopener nofollow" href="//github.com/欲"><i class="iconfont icon-github"></i></a><!-- Ins--><a title="instagram" target="_blank" rel="noopener nofollow" href="//www.instagram.com//"><i class="iconfont icon-ins"></i></a><!-- RSS--><!-- 知乎--><!-- 领英--><!-- 脸书--><a title="facebook" target="_blank" rel="noopener nofollow" href="//www.facebook.com//"><i class="iconfont icon-tian7_facebook"></i></a></section><p><span>Copyright ©</span><span> 欲 2023</span></p><div class="is-flex is-justify-content-center is-flex-wrap-wrap"><p>Powered by Hexo &verbar;&nbsp;</p><p class="is-flex is-justify-content-center"><a title="Hexo theme author" target="_blank" rel="noopener" href="//github.com/haojen">Theme by Haojen&nbsp;</a></p><div style="margin-top: 2px"><a class="github-button" title="github-button" target="_blank" rel="noopener" href="https://github.com/haojen/hexo-theme-Claudia" data-color-scheme="no-preference: light; light: light; dark: dark;" data-show-count="true"></a></div></div><div><span></span></div></footer><script async defer src="https://buttons.github.io/buttons.js"></script><script>$claudia.fadeInImage(null, $claudia.blurBackdropImg)
-
-window.addEventListener('resize', $claudia.throttle(function () {
-    var images = document.querySelectorAll('.js-img-fadeIn')
-
-    images.forEach($claudia.blurBackdropImg)
-}, 150))</script></body></html>
+  <script src="./posts.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
