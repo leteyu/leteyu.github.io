@@ -1,265 +1,305 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" id="themeColorMeta" content="#07080A">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07080A">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8F7F4">
-  <title>欲 · leteyu — 个人博客与工程笔记</title>
-  <meta name="description" content="欲（leteyu）的个人博客：记录 Android、HarmonyOS NEXT、渲染优化与本地优先工具的真实工程实践。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="themeColorMeta" content="#F5F3EE">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F3EE">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0C">
+  <title>LETEYU — Engineering Notes &amp; Personal Journal</title>
+  <meta name="description" content="Engineering notes and software by leteyu: Android, HarmonyOS NEXT, rendering diagnostics, and local-first tools.">
   <link rel="canonical" href="https://leteyu.github.io/">
   <link rel="icon" href="./images/favicon.ico">
   <link rel="stylesheet" href="./styles.css">
   <script>
     (function () {
       var saved = null;
-      try { saved = localStorage.getItem("leteyu-blog-theme"); } catch (e) {}
-      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      try { saved = localStorage.getItem("leteyu-folio-theme"); } catch (e) {}
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", theme);
       var meta = document.getElementById("themeColorMeta");
-      if (meta) meta.setAttribute("content", theme === "light" ? "#F8F7F4" : "#07080A");
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#0B0B0C" : "#F5F3EE");
     })();
   </script>
 </head>
 <body>
-  <!-- Subtle Atmospheric Backdrop (Pure CSS, Zero Canvas Overhead) -->
-  <div class="ambient-stage" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-grid"></div>
-  </div>
-
-  <!-- Reading Progress Bar (visible in Article Reader) -->
+  <!-- Hairline Vermilion Reading Progress -->
   <div class="read-progress" id="readProgress" aria-hidden="true"></div>
 
-  <!-- Floating Frosted Glass Pill Navbar -->
-  <header class="nav-shell">
-    <nav class="nav-pill" aria-label="主导航">
-      <a class="nav-brand" href="#/" id="navBrandLink">
-        <img src="./images/avatar-256.jpg" alt="欲" width="24" height="24">
-        <span class="nav-name">欲</span>
-        <span class="nav-sep">/</span>
-        <span class="nav-handle">leteyu</span>
+  <!-- Full-Width Architectural Masthead -->
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="mast-brand" href="#/" id="navBrandLink">
+        <span class="seal-mark" aria-hidden="true">欲</span>
+        <span class="mast-wordmark">LETEYU</span>
+        <span class="mast-issue">VOL. 2026</span>
       </a>
 
-      <div class="nav-links">
-        <a href="#posts" data-nav-anchor="posts">文章</a>
-        <a href="#projects" data-nav-anchor="projects">作品</a>
-        <a href="#about" data-nav-anchor="about">关于</a>
-      </div>
+      <nav class="mast-nav" aria-label="Primary">
+        <a href="#index" data-nav-anchor="index"><span>01</span>Essays</a>
+        <a href="#works" data-nav-anchor="works"><span>02</span>Works</a>
+        <a href="#colophon" data-nav-anchor="colophon"><span>03</span>Colophon</a>
+      </nav>
 
-      <div class="nav-tools">
-        <button class="cmd-trigger" id="cmdOpenBtn" type="button" aria-label="搜索文章与命令">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
-          <span class="cmd-label">搜索</span>
+      <div class="mast-controls">
+        <button class="mast-btn" id="cmdOpenBtn" type="button" aria-label="Open index">
+          <span>Index</span>
           <kbd>⌘K</kbd>
         </button>
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换深浅主题" title="切换深浅主题">
-          <svg class="ic-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-          <svg class="ic-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <button class="mast-btn mast-theme" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle paper / ink theme">
+          <span class="t-light">D</span>
+          <span class="t-dark">L</span>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- Main Home View -->
-  <main class="page-wrap" id="homeView">
-    <!-- Editorial Hero -->
-    <section class="hero" id="top">
-      <div class="hero-top-row">
-        <div class="avatar-ring">
-          <img src="./images/avatar-256.jpg" alt="欲的头像" width="64" height="64">
+  <!-- Main Folio Home View -->
+  <main class="frame folio-main" id="homeView">
+    <!-- Hero: Asymmetric 12-Column Swiss Editorial Spread -->
+    <section class="hero-spread" id="top">
+      <div class="hero-left">
+        <div class="kicker-row">
+          <span class="kicker">PERSONAL MONOGRAPH &amp; ENGINEERING NOTES</span>
+          <span class="kicker-num" id="liveClock">UTC+8 --:--</span>
         </div>
-        <div class="hero-status-pill">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>持续构建 · 本地优先与原生工具</span>
-        </div>
+
+        <h1 class="display-title">
+          Small software,<br>
+          honest engineering.
+        </h1>
+
+        <blockquote class="poetic-couplet">
+          “On the empty mountain no one is seen, yet voices echo. Late sunlight enters the deep woods, and shines once more on green moss.”
+        </blockquote>
       </div>
 
-      <h1 class="hero-title">
-        欲的工程笔记与个人博客
-      </h1>
+      <aside class="hero-right" aria-label="Author profile">
+        <div class="author-card">
+          <div class="author-head">
+            <img class="author-portrait" src="./images/avatar-256.jpg" alt="leteyu" width="56" height="56">
+            <div>
+              <div class="author-name">leteyu <span class="author-en">/ 欲</span></div>
+              <div class="author-role">Android · HarmonyOS NEXT · Static Web</div>
+            </div>
+          </div>
 
-      <p class="hero-quote">
-        「空山不见人，但闻人语响。返景入深林，复照青苔上。」
-      </p>
+          <p class="author-note">
+            Independent developer building local-first mobile apps and zero-dependency web tools. Field notes on real bugs, native APIs, and rendering craft.
+          </p>
 
-      <p class="hero-desc">
-        这里记录我在 <strong>Android</strong>、<strong>HarmonyOS NEXT</strong> 与 <strong>纯静态 Web</strong> 上的具体工程实践——不写空话，只记录用了什么技术、踩了什么坑、解决了什么问题。
-      </p>
+          <dl class="author-spec">
+            <div>
+              <dt>ESSAYS</dt>
+              <dd id="postCountStat">05</dd>
+            </div>
+            <div>
+              <dt>WORKS</dt>
+              <dd>04</dd>
+            </div>
+            <div>
+              <dt>STACK</dt>
+              <dd>ZERO-BUILD</dd>
+            </div>
+          </dl>
 
-      <div class="hero-meta-bar">
-        <div class="hero-links">
-          <a class="chip-link is-accent" href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="chip-link" href="https://space.bilibili.com/674804368" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
-          <a class="chip-link" href="https://gitee.com/desire-to-meet" target="_blank" rel="noopener noreferrer">Gitee ↗</a>
-          <a class="chip-link" href="https://blog.csdn.net/emmmmmmmmmemmmmm" target="_blank" rel="noopener noreferrer">CSDN ↗</a>
+          <div class="author-links">
+            <a href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://space.bilibili.com/674804368" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
+            <a href="https://gitee.com/desire-to-meet" target="_blank" rel="noopener noreferrer">Gitee ↗</a>
+            <a href="https://blog.csdn.net/emmmmmmmmmemmmmm" target="_blank" rel="noopener noreferrer">CSDN ↗</a>
+          </div>
         </div>
-        <div class="hero-telemetry">
-          <span id="postCountStat">5 篇文章</span>
-          <span class="sep">·</span>
-          <span id="liveClock">--:--</span>
-        </div>
-      </div>
+      </aside>
     </section>
 
-    <!-- Featured Essay Card (Interactive Spotlight + 3D Subtle Tilt) -->
-    <section class="block" aria-label="精选文章">
-      <div class="block-head">
-        <span class="eyebrow">FEATURED ESSAY</span>
-        <span class="mono-dim">最新深度记录</span>
-      </div>
-      <div id="featuredMount"></div>
-    </section>
-
-    <!-- Blog Articles Feed -->
-    <section class="block" id="posts" aria-labelledby="postsHeading">
-      <div class="block-head">
-        <h2 class="block-title" id="postsHeading">全部文章</h2>
-        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="文章分类筛选">
-          <!-- Rendered by app.js -->
-        </div>
+    <!-- Featured Essay Spread + Bespoke Technical Blueprint SVG -->
+    <section class="spread-section" aria-label="Featured essay">
+      <div class="section-bar">
+        <span class="sec-label">FEATURED ESSAY</span>
+        <span class="sec-meta" id="featuredDateMeta">2026.12.23</span>
       </div>
 
-      <div class="post-feed" id="postFeed">
+      <div class="featured-spread" id="featuredMount">
         <!-- Rendered by app.js -->
       </div>
     </section>
 
-    <!-- Selected Projects Bento Grid -->
-    <section class="block" id="projects" aria-labelledby="projectsHeading">
-      <div class="block-head">
-        <h2 class="block-title" id="projectsHeading">开源作品</h2>
-        <a class="text-link" href="https://github.com/leteyu?tab=repositories" target="_blank" rel="noopener noreferrer">全部仓库 ↗</a>
+    <!-- Article Catalog / Ledger -->
+    <section class="spread-section" id="index" aria-labelledby="indexHeading">
+      <div class="section-bar">
+        <div class="sec-title-group">
+          <span class="sec-num">01</span>
+          <h2 class="sec-heading" id="indexHeading">Essay Index</h2>
+        </div>
+        <div class="cat-filter" id="catTabs" role="tablist" aria-label="Filter essays by category"></div>
       </div>
 
-      <div class="bento-grid">
-        <article class="bento-card bento-wide spotlight-card">
-          <div class="bento-top">
-            <span class="pill-green">● 主力维护</span>
-            <span class="mono-dim">Android v5.0.3 · HarmonyOS NEXT v3.4.3</span>
+      <div class="catalog-head" aria-hidden="true">
+        <span>NO.</span>
+        <span>TITLE &amp; SUMMARY</span>
+        <span>TOPIC</span>
+        <span>DATE</span>
+      </div>
+
+      <div class="catalog-list" id="postFeed">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Works: Swiss Hairline Spec Grid -->
+    <section class="spread-section" id="works" aria-labelledby="worksHeading">
+      <div class="section-bar">
+        <div class="sec-title-group">
+          <span class="sec-num">02</span>
+          <h2 class="sec-heading" id="worksHeading">Selected Works</h2>
+        </div>
+        <a class="bar-link" href="https://github.com/leteyu?tab=repositories" target="_blank" rel="noopener noreferrer">All Repositories ↗</a>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-cell">
+          <div class="spec-top">
+            <span class="spec-idx">W—01</span>
+            <span class="spec-ver">ANDROID v5.0.3 · HARMONY v3.4.3</span>
           </div>
-          <h3>差点忘了 · cha-dian-wang-le-app</h3>
-          <p>学习通只读同步与本机提醒工具。Android 为原生 Java + 离线 WebView（174 KB），HarmonyOS NEXT 为 ArkTS / ArkUI；单 WebView 同内核解决反复 9010，无服务端。</p>
-          <div class="bento-actions">
-            <a class="btn-primary-sm" href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
-            <a class="btn-ghost-sm" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">APK 加速下载</a>
-            <a class="btn-ghost-sm" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">源码</a>
+          <h3 class="spec-title">Chadianwangle</h3>
+          <p class="spec-desc">Read-only Chaoxing coursework &amp; exam reminder. Native Java + offline WebView on Android (174 KB) and ArkTS on HarmonyOS NEXT. Same-kernel WebView sync eliminates repeated 9010 blocks; zero backend.</p>
+          <div class="spec-links">
+            <a class="u-link is-strong" href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+            <a class="u-link" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">APK Mirror</a>
+            <a class="u-link" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">Source</a>
           </div>
         </article>
 
-        <article class="bento-card spotlight-card">
-          <div class="bento-top">
-            <span class="pill-muted">Canvas</span>
-            <span class="mono-dim">JavaScript</span>
+        <article class="spec-cell">
+          <div class="spec-top">
+            <span class="spec-idx">W—02</span>
+            <span class="spec-ver">CANVAS · ZERO-UPLOAD</span>
           </div>
-          <h3>应用截图工坊 v2</h3>
-          <p>纯静态本地 Canvas 截图裁剪工具，全尺寸全格式导出，不上传隐私截图。</p>
-          <div class="bento-actions">
-            <a class="btn-ghost-sm" href="https://leteyu.github.io/appgallery-screenshot-studio/" target="_blank" rel="noopener noreferrer">在线使用 ↗</a>
-            <a class="btn-ghost-sm" href="https://github.com/leteyu/appgallery-screenshot-studio-v2" target="_blank" rel="noopener noreferrer">源码</a>
-          </div>
-        </article>
-
-        <article class="bento-card spotlight-card">
-          <div class="bento-top">
-            <span class="pill-muted">静态站</span>
-            <span class="mono-dim">JavaScript</span>
-          </div>
-          <h3>计算机网络备考站</h3>
-          <p>谢希仁第 9 版第 1–6 章知识点梳理、章节刷题与模拟考试纯静态站点。</p>
-          <div class="bento-actions">
-            <a class="btn-ghost-sm" href="https://github.com/leteyu/jsjwl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <h3 class="spec-title">AppGallery Screenshot Studio v2</h3>
+          <p class="spec-desc">Static browser utility for cropping and formatting app store screenshots via local HTML5 Canvas. Full aspect-ratio control without uploading private captures to third-party servers.</p>
+          <div class="spec-links">
+            <a class="u-link is-strong" href="https://leteyu.github.io/appgallery-screenshot-studio/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
+            <a class="u-link" href="https://github.com/leteyu/appgallery-screenshot-studio-v2" target="_blank" rel="noopener noreferrer">Source</a>
           </div>
         </article>
 
-        <article class="bento-card bento-wide spotlight-card">
-          <div class="bento-top">
-            <span class="pill-muted">Local LLM</span>
-            <span class="mono-dim">Python</span>
+        <article class="spec-cell">
+          <div class="spec-top">
+            <span class="spec-idx">W—03</span>
+            <span class="spec-ver">STATIC WEB · JS</span>
           </div>
-          <h3>MiniCPM Agent Stack</h3>
-          <p>面向本地端侧大模型的 Agent 编排与运行平台，支持离线环境下的工具调用实验。</p>
-          <div class="bento-actions">
-            <a class="btn-ghost-sm" href="https://github.com/leteyu/minicpm-agent-stack" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a>
+          <h3 class="spec-title">Computer Networks Review (jsjwl)</h3>
+          <p class="spec-desc">Offline study guide, chapter drills, and mock exams covering Chapters 1–6 of Computer Networks (9th Ed.), built as a zero-dependency static site.</p>
+          <div class="spec-links">
+            <a class="u-link is-strong" href="https://github.com/leteyu/jsjwl" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="spec-cell">
+          <div class="spec-top">
+            <span class="spec-idx">W—04</span>
+            <span class="spec-ver">PYTHON · LOCAL LLM</span>
+          </div>
+          <h3 class="spec-title">MiniCPM Agent Stack</h3>
+          <p class="spec-desc">Local LLM agent orchestration stack built in Python for experimenting with on-device tool calling and offline inference pipelines.</p>
+          <div class="spec-links">
+            <a class="u-link is-strong" href="https://github.com/leteyu/minicpm-agent-stack" target="_blank" rel="noopener noreferrer">Repository ↗</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- About / Principles -->
-    <section class="block" id="about" aria-labelledby="aboutHeading">
-      <div class="block-head">
-        <h2 class="block-title" id="aboutHeading">关于与原则</h2>
-        <span class="mono-dim">PRINCIPLES</span>
+    <!-- Colophon / Engineering Principles -->
+    <section class="spread-section" id="colophon" aria-labelledby="colophonHeading">
+      <div class="section-bar">
+        <div class="sec-title-group">
+          <span class="sec-num">03</span>
+          <h2 class="sec-heading" id="colophonHeading">Colophon</h2>
+        </div>
+        <span class="sec-meta">PRINCIPLES</span>
       </div>
 
-      <div class="about-card spotlight-card">
-        <div class="about-grid">
-          <div class="about-col">
-            <span class="about-k">01 · 本地优先</span>
-            <p>能留在设备本地解决的问题不建服务端，不收集用户数据，提供 JSON 导入导出保证可迁移性。</p>
-          </div>
-          <div class="about-col">
-            <span class="about-k">02 · 轻量化交付</span>
-            <p>客户端直接对接原生系统 API（AlarmManager、ReminderAgent、线性马达），Web 站点零构建、零外部 CDN。</p>
-          </div>
-          <div class="about-col">
-            <span class="about-k">03 · 交互有迹可循</span>
-            <p>动画只服务于空间连续性与操作反馈，逐帧排查首帧跳动与掉帧，尊重系统减弱动态效果设置。</p>
-          </div>
+      <div class="colophon-grid">
+        <div class="colo-item">
+          <span class="colo-k">I. Local-First</span>
+          <p>Skip the backend whenever the device can own the state. No user tracking, no credential hosting, and standard JSON export for clean migration.</p>
+        </div>
+        <div class="colo-item">
+          <span class="colo-k">II. Restraint in Dependencies</span>
+          <p>Call native platform APIs directly (AlarmManager, ReminderAgent, linear haptics). Ship static web pages with zero bundlers and zero external CDNs.</p>
+        </div>
+        <div class="colo-item">
+          <span class="colo-k">III. Verify on Hardware</span>
+          <p>Debug transitions frame by frame at 60fps, inspect live network traces, and test touch behavior on physical phones before shipping.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Editorial Article Reader View (Hash Routed: #/post/<slug>) -->
-  <article class="reader-wrap" id="readerView" hidden aria-label="文章阅读">
-    <div class="reader-toolbar">
-      <button class="btn-ghost-sm" id="readerBackBtn" type="button">← 返回文章列表</button>
-      <button class="btn-ghost-sm" id="readerCopyBtn" type="button">复制链接</button>
+  <!-- Editorial Monograph Reader View (#/post/<slug>) -->
+  <article class="frame reader-shell" id="readerView" hidden aria-label="Essay reader">
+    <div class="reader-bar">
+      <button class="u-btn" id="readerBackBtn" type="button">← Back to Index</button>
+      <div class="reader-bar-right">
+        <span class="sec-meta" id="readerMetaTop"></span>
+        <button class="u-btn" id="readerCopyBtn" type="button">Copy Link</button>
+      </div>
     </div>
 
-    <header class="reader-header">
-      <div class="reader-meta" id="readerMeta"></div>
-      <h1 class="reader-title" id="readerTitle"></h1>
-      <p class="reader-summary" id="readerSummary"></p>
-      <div class="reader-tags" id="readerTags"></div>
-    </header>
+    <div class="reader-layout">
+      <aside class="reader-rail" aria-label="Table of contents">
+        <div class="rail-sticky">
+          <div class="rail-label">CONTENTS</div>
+          <nav class="rail-toc" id="readerToc"></nav>
+        </div>
+      </aside>
 
-    <div class="reader-body" id="readerBody"></div>
+      <div class="reader-article">
+        <header class="reader-head">
+          <div class="reader-kicker" id="readerMeta"></div>
+          <h1 class="reader-h1" id="readerTitle"></h1>
+          <p class="reader-lead" id="readerSummary"></p>
+          <div class="reader-tags" id="readerTags"></div>
+        </header>
 
-    <nav class="reader-pager" id="readerPager" aria-label="上下篇导航"></nav>
+        <div class="reader-prose" id="readerBody"></div>
+
+        <nav class="reader-pager" id="readerPager" aria-label="Adjacent essays"></nav>
+      </div>
+    </div>
   </article>
 
-  <!-- Footer -->
+  <!-- Architectural Footer -->
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>© 2026 欲 (leteyu) · 纯静态原生构建 · GitHub Pages</span>
-      <div class="footer-links">
+    <div class="frame footer-inner">
+      <div class="footer-left">
+        <span class="seal-mark is-sm" aria-hidden="true">欲</span>
+        <span>© 2026 LETEYU · ZERO-BUILD STATIC · GITHUB PAGES</span>
+      </div>
+      <div class="footer-right">
         <a href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">差点忘了</a>
-        <a href="#top" id="backToTopLink">顶部 ↑</a>
+        <a href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">Chadianwangle</a>
+        <a href="#top" id="backToTopLink">Top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Instant Command Palette (⌘K — Zero Open Animation Delay) -->
-  <div class="cmd-backdrop" id="cmdOverlay" hidden>
-    <div class="cmd-box" role="dialog" aria-modal="true" aria-label="全局搜索与命令">
-      <div class="cmd-head">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
-        <input id="cmdInput" type="search" placeholder="搜索文章、标签、作品或操作…" autocomplete="off" enterkeyhint="go">
+  <!-- Instant Hairline Command Index (⌘K) -->
+  <div class="cmd-scrim" id="cmdOverlay" hidden>
+    <div class="cmd-sheet" role="dialog" aria-modal="true" aria-label="Quick index">
+      <div class="cmd-input-bar">
+        <span class="cmd-prompt">/</span>
+        <input id="cmdInput" type="search" placeholder="Search essays, topics, works, or actions…" autocomplete="off" enterkeyhint="go">
         <kbd>ESC</kbd>
       </div>
-      <div class="cmd-results" id="cmdResults" role="listbox"></div>
+      <div class="cmd-list" id="cmdResults" role="listbox"></div>
     </div>
   </div>
 
-  <!-- Subtle Copy Toast -->
-  <div class="toast-pill" id="toastPill" role="status" aria-live="polite" hidden>已复制文章链接</div>
+  <div class="toast-bar" id="toastPill" role="status" aria-live="polite" hidden>Link copied</div>
 
   <script src="./posts.js" defer></script>
   <script src="./app.js" defer></script>
