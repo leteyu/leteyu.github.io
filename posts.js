@@ -1,6 +1,5 @@
 /* ==========================================================================
-   Boyuan Wang (leteyu) — Technical Essays Data
-   Aligned with AI Application Engineering & Systems Architecture Portfolio.
+   leteyu — Technical Essays Data
    ========================================================================== */
 window.BLOG_POSTS = [
   {

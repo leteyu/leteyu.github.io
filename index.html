@@ -4,327 +4,455 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" id="themeColorMeta" content="#F5F3EE">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F3EE">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0C">
-  <title>Boyuan Wang (leteyu) — AI Application Engineering &amp; Systems Journal</title>
-  <meta name="description" content="Engineering portfolio and technical blog of Boyuan Wang (leteyu): local LLM serving with llama.cpp (CUDA), FastAPI SSE gateways, Skill Runner orchestration, and Prometheus/Grafana observability.">
+  <meta name="theme-color" id="themeColorMeta" content="#F4F5F8">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F5F8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121417">
+  <title>leteyu — AI Systems &amp; Engineering Blog</title>
+  <meta name="description" content="Technical blog and engineering notes by leteyu: llama.cpp (CUDA) GGUF serving, FastAPI OpenAI-compatible SSE gateways, Skill Runner containers, and Prometheus/Grafana observability.">
   <link rel="canonical" href="https://leteyu.github.io/">
   <link rel="icon" href="./images/favicon.ico">
   <link rel="stylesheet" href="./styles.css">
   <script>
     (function () {
       var saved = null;
-      try { saved = localStorage.getItem("leteyu-folio-theme"); } catch (e) {}
-      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      document.documentElement.setAttribute("data-theme", theme);
+      try { saved = localStorage.getItem("leteyu-studio-theme"); } catch (e) {}
+      var theme = saved || "light";
+      if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
       var meta = document.getElementById("themeColorMeta");
-      if (meta) meta.setAttribute("content", theme === "dark" ? "#0B0B0C" : "#F5F3EE");
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#121417" : "#F4F5F8");
     })();
   </script>
 </head>
 <body>
-  <!-- Hairline Vermilion Reading Progress -->
+  <!-- Gradient Reading Progress Bar -->
   <div class="read-progress" id="readProgress" aria-hidden="true"></div>
 
-  <!-- Full-Width Architectural Masthead -->
-  <header class="masthead">
-    <div class="frame masthead-inner">
-      <a class="mast-brand" href="#/" id="navBrandLink">
-        <span class="seal-mark" aria-hidden="true">欲</span>
-        <span class="mast-wordmark">BOYUAN WANG</span>
-        <span class="mast-issue">AI APP ENG.</span>
+  <div class="app-shell">
+    <!-- Top Studio Header Bar -->
+    <header class="top-header">
+      <a class="brand-mark" href="#/" id="navBrandLink">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2L14.6 8.2L21 9.2L16.2 13.7L17.4 20.2L12 17L6.6 20.2L7.8 13.7L3 9.2L9.4 8.2L12 2Z"></path></svg>
+        </span>
+        <span class="brand-name">leteyu</span>
       </a>
 
-      <nav class="mast-nav" aria-label="Primary">
-        <a href="#featured" data-nav-anchor="featured"><span>01</span>Architecture</a>
-        <a href="#index" data-nav-anchor="index"><span>02</span>Essays</a>
-        <a href="#works" data-nav-anchor="works"><span>03</span>Works</a>
-        <a href="#profile" data-nav-anchor="profile"><span>04</span>Profile</a>
+      <nav class="pill-nav" aria-label="Primary navigation">
+        <button class="pnav-item is-active" type="button" data-view-jump="overview">Overview</button>
+        <button class="pnav-item" type="button" data-view-jump="essays">Essays</button>
+        <button class="pnav-item" type="button" data-view-jump="architecture">Pipeline</button>
+        <button class="pnav-item" type="button" data-view-jump="stack">Stack</button>
+        <button class="pnav-item" type="button" data-view-jump="works">Works</button>
+        <a class="pnav-item" href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
 
-      <div class="mast-controls">
-        <button class="mast-btn" id="cmdOpenBtn" type="button" aria-label="Open index">
-          <span>Index</span>
-          <kbd>⌘K</kbd>
+      <div class="top-right">
+        <button class="circle-icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle light / dark">
+          <svg class="ic-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         </button>
-        <button class="mast-btn mast-theme" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle paper / ink theme">
-          <span class="t-light">D</span>
-          <span class="t-dark">L</span>
+        <a class="avatar-chip" href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer" title="leteyu on GitHub">
+          <img src="./images/avatar-256.jpg" alt="leteyu" width="36" height="36">
+        </a>
+      </div>
+    </header>
+
+    <!-- Page Sub-Header Row (1:1 Funding Overview Row) -->
+    <div class="sub-header" id="subHeader">
+      <div class="sub-left">
+        <button class="circle-icon-btn" id="backCircleBtn" type="button" aria-label="Back to overview" hidden>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
         </button>
+        <div>
+          <h1 class="page-heading" id="pageHeading">Engineering Overview</h1>
+          <p class="page-sub" id="pageSub">Local LLM Serving · FastAPI SSE Gateways · Decoupled Skill Runners · Full-Stack Observability</p>
+        </div>
+      </div>
+
+      <div class="sub-actions">
+        <button class="circle-icon-btn" id="resetFilterBtn" type="button" aria-label="Reset filter" title="Reset topic filter">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path><path d="M21 3v5h-5"></path></svg>
+        </button>
+        <button class="pill-btn-soft" id="featuredQuickBtn" type="button">+ Read Flagship</button>
+        <button class="pill-btn-dark" id="cmdOpenBtn" type="button">Search</button>
       </div>
     </div>
-  </header>
 
-  <!-- Main Folio Home View -->
-  <main class="frame folio-main" id="homeView">
-    <!-- Hero: Asymmetric 12-Column Swiss Editorial Spread -->
-    <section class="hero-spread" id="top">
-      <div class="hero-left">
-        <div class="kicker-row">
-          <span class="kicker">AI APPLICATION ENGINEERING · SYSTEMS &amp; OBSERVABILITY</span>
-          <span class="kicker-num" id="liveClock">UTC+8 --:--</span>
+    <!-- Main 3-Column Bento Dashboard View -->
+    <main class="bento-board" id="homeView">
+      <!-- LEFT COLUMN: Core Stack + Infra & Runtime Status -->
+      <section class="col-left">
+        <div class="card stack-card" id="stack">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Core Stack</h2>
+              <p class="card-sub">Inference, gateway &amp; ops modules</p>
+            </div>
+            <span class="mini-dot-menu" aria-hidden="true">•••</span>
+          </div>
+
+          <div class="rank-hero">
+            <span class="rank-num">04</span>
+            <span class="rank-badge">CUDA</span>
+          </div>
+
+          <div class="gradient-meter" aria-hidden="true">
+            <div class="meter-track"><div class="meter-fill"></div><span class="meter-knob"></span></div>
+            <div class="meter-scale"><span>Inference</span><span>Gateway</span><span>Metrics</span></div>
+          </div>
+
+          <ul class="status-list">
+            <li>
+              <span class="sl-name">llama.cpp (CUDA)</span>
+              <span class="sl-val">:8010</span>
+              <span class="badge-pill is-soft">Active</span>
+            </li>
+            <li>
+              <span class="sl-name">FastAPI + SSE</span>
+              <span class="sl-val">OpenAI</span>
+              <span class="badge-pill is-yellow">Complete</span>
+            </li>
+            <li>
+              <span class="sl-name">Skill Runner</span>
+              <span class="sl-val">:8020</span>
+              <span class="badge-pill is-coral">Live</span>
+            </li>
+            <li>
+              <span class="sl-name">Prometheus</span>
+              <span class="sl-val">4 Exp</span>
+              <span class="badge-pill is-soft">Active</span>
+            </li>
+            <li>
+              <span class="sl-name">Grafana Provision</span>
+              <span class="sl-val">SMTP</span>
+              <span class="badge-pill is-yellow">Complete</span>
+            </li>
+            <li>
+              <span class="sl-name">Linux &amp; GPU Ops</span>
+              <span class="sl-val">Docker</span>
+              <span class="badge-pill is-soft">Active</span>
+            </li>
+          </ul>
         </div>
 
-        <h1 class="display-title">
-          Local LLM serving,<br>
-          observable by design.
-        </h1>
-
-        <blockquote class="poetic-couplet">
-          Building end-to-end AI application platforms: CUDA-accelerated <code>llama.cpp</code> inference, FastAPI OpenAI-compatible SSE gateways, decoupled Skill Runners, and four-layer Prometheus/Grafana observability.
-        </blockquote>
-      </div>
-
-      <aside class="hero-right" aria-label="Engineer dossier">
-        <div class="author-card">
-          <div class="author-head">
-            <img class="author-portrait" src="./images/avatar-256.jpg" alt="Boyuan Wang" width="56" height="56">
+        <!-- Bottom-Left Card: Runtime & Observability Status (1:1 Shuffle Status Card) -->
+        <div class="card infra-card">
+          <div class="card-head">
             <div>
-              <div class="author-name">Boyuan Wang <span class="author-en">/ 王博源</span></div>
-              <div class="author-role">Target: AI Application Developer · Shanxi, CN</div>
+              <h2 class="card-title">Runtime Layers</h2>
+              <p class="card-sub">Docker Compose topology</p>
             </div>
           </div>
 
-          <p class="author-note">
-            Network Engineering undergraduate with a Cloud Computing background. Focused on containerized model serving, Agent/Skill orchestration, GPU telemetry, and lightweight local-first tools.
-          </p>
+          <div class="infra-stats">
+            <div class="infra-row">
+              <span class="infra-dot is-yellow"></span>
+              <div>
+                <span class="infra-lbl">Isolated Services</span>
+                <div class="infra-val">04 <span>/ 4</span></div>
+              </div>
+              <span class="infra-chip is-yellow">100%</span>
+            </div>
 
-          <dl class="author-spec">
-            <div>
-              <dt>INFERENCE</dt>
-              <dd>LLAMA.CPP</dd>
+            <div class="infra-row">
+              <span class="infra-dot is-coral"></span>
+              <div>
+                <span class="infra-lbl">Telemetry Exporters</span>
+                <div class="infra-val">04 <span>Layers</span></div>
+              </div>
+              <span class="infra-chip is-soft">Node · GPU</span>
             </div>
-            <div>
-              <dt>GATEWAY</dt>
-              <dd>FASTAPI</dd>
-            </div>
-            <div>
-              <dt>MONITORING</dt>
-              <dd>PROM+GRAF</dd>
-            </div>
-          </dl>
 
-          <div class="author-links">
-            <a href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://space.bilibili.com/674804368" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
-            <a href="https://gitee.com/desire-to-meet" target="_blank" rel="noopener noreferrer">Gitee ↗</a>
-            <a href="https://blog.csdn.net/emmmmmmmmmemmmmm" target="_blank" rel="noopener noreferrer">CSDN ↗</a>
+            <div class="infra-row">
+              <span class="infra-dot is-dark"></span>
+              <div>
+                <span class="infra-lbl">Health Diagnostics</span>
+                <div class="infra-val"><code>diagnose.sh</code></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signature Warm Arc Ring Decoration -->
+          <div class="arc-decor" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="112" height="112" fill="none">
+              <defs>
+                <linearGradient id="warmArc" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFE171"/>
+                  <stop offset="100%" stop-color="#FF7162"/>
+                </linearGradient>
+              </defs>
+              <circle cx="96" cy="96" r="70" stroke="url(#warmArc)" stroke-width="11" stroke-opacity="0.2"/>
+              <path d="M26 96 A70 70 0 0 1 96 26" stroke="url(#warmArc)" stroke-width="11" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER COLUMN: Architecture Telemetry Curve + 4-Card Sparkline Essay Row -->
+      <section class="col-center">
+        <div class="card analytics-card" id="architecture">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">System Analytics</h2>
+              <p class="card-sub">Local LLM serving, container isolation &amp; telemetry</p>
+            </div>
+            <div class="topic-pills" id="catTabs" role="tablist" aria-label="Filter essays by topic"></div>
+          </div>
+
+          <!-- 3 Oversized Thin Geometric Split-Tone Metrics (Exact 6.91 / 3.64 / 1.75 Style) -->
+          <div class="hero-metrics">
+            <div class="hm-item">
+              <div class="hm-val">4<span>.0B</span></div>
+              <div class="hm-lbl">Qwen3.5 GGUF (CUDA)</div>
+            </div>
+            <div class="hm-item">
+              <div class="hm-val">4<span>.0x</span></div>
+              <div class="hm-lbl">Exporter Layers</div>
+            </div>
+            <div class="hm-item">
+              <div class="hm-val">174<span>KB</span></div>
+              <div class="hm-lbl">Offline Android APK</div>
+            </div>
+          </div>
+
+          <!-- Signature Smooth Coral-to-Yellow Gradient Curve Chart -->
+          <div class="curve-stage">
+            <div class="curve-legend">
+              <span>Flow · Client → FastAPI SSE → llama.cpp (:8010) &amp; Skill Runner (:8020) → Prometheus / Grafana</span>
+              <span class="live-tag"><i class="dot-dark"></i>Real-time</span>
+            </div>
+
+            <div class="curve-canvas">
+              <svg class="main-curve-svg" viewBox="0 0 600 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture pipeline curve">
+                <defs>
+                  <linearGradient id="curveStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FF7162"/>
+                    <stop offset="55%" stop-color="#FFB15E"/>
+                    <stop offset="100%" stop-color="#FFE171"/>
+                  </linearGradient>
+                  <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFE171" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#FFE171" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Subtle Horizontal Guides -->
+                <line x1="18" y1="36" x2="582" y2="36" stroke="currentColor" stroke-opacity="0.06"/>
+                <line x1="18" y1="84" x2="582" y2="84" stroke="currentColor" stroke-opacity="0.06"/>
+                <line x1="18" y1="132" x2="582" y2="132" stroke="currentColor" stroke-opacity="0.06"/>
+                <!-- Area Fill + Smooth Ascending Curve -->
+                <path d="M26 150 C140 150, 232 146, 330 128 C422 110, 488 76, 564 30 L564 162 L26 162 Z" fill="url(#curveFill)"/>
+                <path d="M26 150 C140 150, 232 146, 330 128 C422 110, 488 76, 564 30" stroke="url(#curveStroke)" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Interactive Node Markers -->
+                <circle cx="116" cy="149" r="4.5" fill="#FF7162"/>
+                <circle cx="305" cy="133" r="4.5" fill="#FF9A5A"/>
+                <circle cx="456" cy="88" r="4.5" fill="#FFC55E"/>
+                <circle cx="564" cy="30" r="5.5" fill="#222527" stroke="#FFE171" stroke-width="3"/>
+                <!-- X-Axis Labels -->
+                <text x="26" y="180" fill="currentColor" opacity="0.38" font-size="10">Client</text>
+                <text x="132" y="180" fill="currentColor" opacity="0.38" font-size="10">FastAPI</text>
+                <text x="250" y="180" fill="currentColor" opacity="0.38" font-size="10">llama.cpp</text>
+                <text x="372" y="180" fill="currentColor" opacity="0.38" font-size="10">Skill Runner</text>
+                <text x="498" y="180" fill="currentColor" opacity="0.38" font-size="10">Grafana</text>
+              </svg>
+            </div>
+
+            <!-- Clickable Stage Pills -->
+            <div class="curve-nodes">
+              <button class="curve-chip" type="button" data-open-post="local-llm-gateway-llama-cpp">
+                <i class="dot-coral"></i> FastAPI SSE · :8010
+              </button>
+              <button class="curve-chip" type="button" data-open-post="decoupled-skill-runner">
+                <i class="dot-amber"></i> Skill Runner · :8020
+              </button>
+              <button class="curve-chip" type="button" data-open-post="four-layer-llm-observability">
+                <i class="dot-yellow"></i> 4-Layer Prometheus
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 4-Card Sparkline Essay Grid (1:1 Reference Bottom Row) -->
+        <div class="essays-section" id="essays">
+          <div class="essay-cards-grid" id="postFeed">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Centered Floating Glass Mini Action Dock (Exact Reference Signature) -->
+        <div class="floating-mini-dock" role="toolbar" aria-label="Quick actions">
+          <button class="dock-btn" type="button" data-open-post="local-llm-gateway-llama-cpp" title="LLM Serving Essay">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+          </button>
+          <button class="dock-btn" type="button" data-open-post="decoupled-skill-runner" title="Skill Runner Essay">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          </button>
+          <button class="dock-btn" type="button" data-open-post="four-layer-llm-observability" title="Observability Essay">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18M7 14l4-4 4 3 5-6"></path></svg>
+          </button>
+          <button class="dock-btn" type="button" id="dockSearchBtn" title="Search (⌘K)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          </button>
+          <a class="dock-btn" href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer" title="GitHub (@leteyu)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Sunset Mesh Feature Card + Selected Works List -->
+      <aside class="col-right">
+        <!-- Signature Lavender → #FFE171 Yellow → #FF7162 Coral Mesh Feature Card -->
+        <div class="gradient-hero-card">
+          <div class="ghc-top">
+            <span class="ghc-pill">LLM Systems</span>
+            <span class="ghc-clock" id="liveClock">UTC+8 --:--</span>
+          </div>
+
+          <div class="ghc-body">
+            <h2 class="ghc-title">Serve, Stream, and Observe Local LLMs</h2>
+            <p class="ghc-desc">CUDA GGUF inference, FastAPI SSE gateways, decoupled Skill Runners, and 4-layer Prometheus/Grafana monitoring.</p>
+            <button class="ghc-cta" type="button" data-open-post="local-llm-gateway-llama-cpp">Read Architecture →</button>
+          </div>
+        </div>
+
+        <!-- Works List (1:1 Reference No.1 / No.2 Card List) -->
+        <div class="card works-card" id="works">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Selected Works</h2>
+              <p class="card-sub">Systems &amp; open-source repos</p>
+            </div>
+            <a class="mini-link" href="https://github.com/leteyu?tab=repositories" target="_blank" rel="noopener noreferrer">All ↗</a>
+          </div>
+
+          <div class="works-list">
+            <article class="work-item">
+              <div class="work-head">
+                <strong>No.1 Local LLM Platform</strong>
+                <span class="work-code">:8010 / :8020</span>
+              </div>
+              <div class="work-row">
+                <div class="work-thumb is-warm">AI</div>
+                <div class="work-info">
+                  <div class="work-tag"><i class="dot-coral"></i> FastAPI + Prometheus</div>
+                  <p>Qwen3.5-4B CUDA serving, Skill Runner &amp; 4-layer Grafana stack.</p>
+                  <button class="work-link-btn" type="button" data-open-post="local-llm-gateway-llama-cpp">Architecture Note →</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-item">
+              <div class="work-head">
+                <strong>No.2 MiniCPM Agent Stack</strong>
+                <span class="work-code">Python · LLM</span>
+              </div>
+              <div class="work-row">
+                <div class="work-thumb is-soft">PY</div>
+                <div class="work-info">
+                  <div class="work-tag"><i class="dot-coral"></i> On-Device Agent</div>
+                  <p>Local LLM agent orchestration and offline tool-calling runtime.</p>
+                  <a class="work-link-a" href="https://github.com/leteyu/minicpm-agent-stack" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-item">
+              <div class="work-head">
+                <strong>No.3 Chadianwangle</strong>
+                <span class="work-code">v5.0.3 · v3.4.3</span>
+              </div>
+              <div class="work-row">
+                <div class="work-thumb is-dark">174K</div>
+                <div class="work-info">
+                  <div class="work-tag"><i class="dot-yellow"></i> Android &amp; HarmonyOS</div>
+                  <p>Same-kernel WebView sync &amp; zero-flicker 90° task cards.</p>
+                  <div class="work-links-inline">
+                    <a href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+                    <a href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">Source</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-item">
+              <div class="work-head">
+                <strong>No.4 Screenshot Studio v2</strong>
+                <span class="work-code">Canvas · Static</span>
+              </div>
+              <div class="work-row">
+                <div class="work-thumb is-soft">UI</div>
+                <div class="work-info">
+                  <div class="work-tag"><i class="dot-yellow"></i> Zero-Upload</div>
+                  <p>Local HTML5 Canvas store screenshot cropper and exporter.</p>
+                  <div class="work-links-inline">
+                    <a href="https://leteyu.github.io/appgallery-screenshot-studio/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
+                    <a href="https://github.com/leteyu/appgallery-screenshot-studio-v2" target="_blank" rel="noopener noreferrer">Source</a>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </aside>
-    </section>
+    </main>
 
-    <!-- Featured Architecture Case Study (Interview Centerpiece) -->
-    <section class="spread-section" id="featured" aria-label="Featured system architecture">
-      <div class="section-bar">
-        <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-heading">Flagship Architecture</h2>
+    <!-- Editorial Essay Reader View (#/post/<slug>) -->
+    <article class="card reader-card" id="readerView" hidden aria-label="Essay reader">
+      <div class="reader-top">
+        <button class="pill-btn-soft" id="readerBackBtn" type="button">← Back to Overview</button>
+        <div class="reader-top-right">
+          <span class="reader-date-pill" id="readerMetaTop"></span>
+          <button class="pill-btn-dark" id="readerCopyBtn" type="button">Copy Link</button>
         </div>
-        <span class="sec-meta" id="featuredDateMeta">2026.12.23</span>
       </div>
 
-      <div class="featured-spread" id="featuredMount">
-        <!-- Rendered by app.js with bespoke 4-layer architecture schematic SVG -->
-      </div>
-    </section>
-
-    <!-- Technical Essay Index -->
-    <section class="spread-section" id="index" aria-labelledby="indexHeading">
-      <div class="section-bar">
-        <div class="sec-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="sec-heading" id="indexHeading">Engineering Essays</h2>
-        </div>
-        <div class="cat-filter" id="catTabs" role="tablist" aria-label="Filter essays by topic"></div>
-      </div>
-
-      <div class="catalog-head" aria-hidden="true">
-        <span>NO.</span>
-        <span>TITLE &amp; TECHNICAL TAKEAWAY</span>
-        <span>TOPIC</span>
-        <span>DATE</span>
-      </div>
-
-      <div class="catalog-list" id="postFeed">
-        <!-- Rendered by app.js -->
-      </div>
-    </section>
-
-    <!-- Works: Swiss Hairline Spec Grid -->
-    <section class="spread-section" id="works" aria-labelledby="worksHeading">
-      <div class="section-bar">
-        <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-heading" id="worksHeading">Selected Works</h2>
-        </div>
-        <a class="bar-link" href="https://github.com/leteyu?tab=repositories" target="_blank" rel="noopener noreferrer">All Repositories ↗</a>
-      </div>
-
-      <div class="spec-grid">
-        <article class="spec-cell">
-          <div class="spec-top">
-            <span class="spec-idx">W—01</span>
-            <span class="spec-ver">FASTAPI · LLAMA.CPP · PROMETHEUS</span>
+      <div class="reader-layout">
+        <aside class="reader-toc-col" aria-label="Table of contents">
+          <div class="toc-sticky">
+            <div class="toc-lbl">ON THIS PAGE</div>
+            <nav class="toc-links" id="readerToc"></nav>
           </div>
-          <h3 class="spec-title">Local LLM Platform &amp; Observability Stack</h3>
-          <p class="spec-desc">Containerized Qwen3.5-4B (GGUF) serving on CUDA (:8010), FastAPI OpenAI-compatible SSE gateway, decoupled Skill Runner (:8020) for analytics &amp; Word/HTML reports, plus 4-exporter Prometheus/Grafana monitoring with SMTP alerts and <code>diagnose.sh</code>.</p>
-          <div class="spec-links">
-            <button class="u-link is-strong u-link-btn" type="button" data-open-post="local-llm-gateway-llama-cpp">Architecture Note →</button>
-            <button class="u-link u-link-btn" type="button" data-open-post="four-layer-llm-observability">Observability Note</button>
-          </div>
-        </article>
+        </aside>
 
-        <article class="spec-cell">
-          <div class="spec-top">
-            <span class="spec-idx">W—02</span>
-            <span class="spec-ver">PYTHON · LOCAL LLM AGENT</span>
-          </div>
-          <h3 class="spec-title">MiniCPM Agent Stack</h3>
-          <p class="spec-desc">On-device LLM agent orchestration platform written in Python for testing local model tool calling, skill routing, and offline execution loops.</p>
-          <div class="spec-links">
-            <a class="u-link is-strong" href="https://github.com/leteyu/minicpm-agent-stack" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-          </div>
-        </article>
+        <div class="reader-main-col">
+          <header class="reader-header">
+            <div class="reader-kicker" id="readerMeta"></div>
+            <h1 class="reader-title" id="readerTitle"></h1>
+            <p class="reader-summary" id="readerSummary"></p>
+            <div class="reader-tags" id="readerTags"></div>
+          </header>
 
-        <article class="spec-cell">
-          <div class="spec-top">
-            <span class="spec-idx">W—03</span>
-            <span class="spec-ver">ANDROID v5.0.3 · HARMONY v3.4.3</span>
-          </div>
-          <h3 class="spec-title">Chadianwangle</h3>
-          <p class="spec-desc">Read-only Chaoxing coursework &amp; exam reminder. Native Java + offline WebView on Android (174 KB) and ArkTS on HarmonyOS NEXT; same-kernel WebView sync eliminates repeated 9010 blocks.</p>
-          <div class="spec-links">
-            <a class="u-link is-strong" href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">Website ↗</a>
-            <a class="u-link" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">Source</a>
-          </div>
-        </article>
+          <div class="reader-prose" id="readerBody"></div>
 
-        <article class="spec-cell">
-          <div class="spec-top">
-            <span class="spec-idx">W—04</span>
-            <span class="spec-ver">CANVAS · ZERO-UPLOAD WEB</span>
-          </div>
-          <h3 class="spec-title">AppGallery Screenshot Studio v2</h3>
-          <p class="spec-desc">Zero-upload browser utility using local HTML5 Canvas to crop and export store-compliant screenshots across arbitrary aspect ratios.</p>
-          <div class="spec-links">
-            <a class="u-link is-strong" href="https://leteyu.github.io/appgallery-screenshot-studio/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
-            <a class="u-link" href="https://github.com/leteyu/appgallery-screenshot-studio-v2" target="_blank" rel="noopener noreferrer">Source</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Profile: Skills Matrix + Education & Honors -->
-    <section class="spread-section" id="profile" aria-labelledby="profileHeading">
-      <div class="section-bar">
-        <div class="sec-title-group">
-          <span class="sec-num">04</span>
-          <h2 class="sec-heading" id="profileHeading">Technical Profile &amp; Education</h2>
-        </div>
-        <span class="sec-meta">CURRICULUM VITAE</span>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-col">
-          <span class="colo-k">I. LLM Inference &amp; Serving</span>
-          <p>Local deployment of GGUF quantized models via <code>llama.cpp</code> (CUDA), tuning context length, concurrency, and sampling. FastAPI OpenAI-compatible APIs with async SSE streaming.</p>
-        </div>
-        <div class="skill-col">
-          <span class="colo-k">II. AI App &amp; Gateway</span>
-          <p>Python backend development with FastAPI: unified auth, request forwarding, routing, and decoupled Agent / Skill Runner orchestration for analytics and document generation.</p>
-        </div>
-        <div class="skill-col">
-          <span class="colo-k">III. Full-Stack Observability</span>
-          <p>Docker Compose stacks for Prometheus, Grafana (declarative Provisioning), and Node / cAdvisor / NVIDIA GPU / Blackbox Exporters, paired with SMTP alerts and <code>diagnose.sh</code>.</p>
-        </div>
-        <div class="skill-col">
-          <span class="colo-k">IV. Linux &amp; GPU Infra</span>
-          <p>Linux server operations, Docker container network isolation, NVIDIA GPU scheduling, and VRAM bottleneck diagnostics under concurrent inference workloads.</p>
+          <nav class="reader-pager" id="readerPager" aria-label="Adjacent essays"></nav>
         </div>
       </div>
+    </article>
 
-      <div class="edu-ledger">
-        <div class="edu-row">
-          <span class="edu-date">2026.09 — PRESENT</span>
-          <div class="edu-body">
-            <strong>Jinzhong College of Information</strong> · B.Eng. in Network Engineering
-            <p>2026 “Shuangti Cup” University Skills Application Excellence Award</p>
-          </div>
-        </div>
-        <div class="edu-row">
-          <span class="edu-date">2023.10 — 2026.10</span>
-          <div class="edu-body">
-            <strong>Shanxi Polytechnic College</strong> · Cloud Computing Technology &amp; Applications
-            <p>National College Computer Design Competition — Second Prize</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Editorial Monograph Reader View (#/post/<slug>) -->
-  <article class="frame reader-shell" id="readerView" hidden aria-label="Essay reader">
-    <div class="reader-bar">
-      <button class="u-btn" id="readerBackBtn" type="button">← Back to Index</button>
-      <div class="reader-bar-right">
-        <span class="sec-meta" id="readerMetaTop"></span>
-        <button class="u-btn" id="readerCopyBtn" type="button">Copy Link</button>
-      </div>
-    </div>
-
-    <div class="reader-layout">
-      <aside class="reader-rail" aria-label="Table of contents">
-        <div class="rail-sticky">
-          <div class="rail-label">CONTENTS</div>
-          <nav class="rail-toc" id="readerToc"></nav>
-        </div>
-      </aside>
-
-      <div class="reader-article">
-        <header class="reader-head">
-          <div class="reader-kicker" id="readerMeta"></div>
-          <h1 class="reader-h1" id="readerTitle"></h1>
-          <p class="reader-lead" id="readerSummary"></p>
-          <div class="reader-tags" id="readerTags"></div>
-        </header>
-
-        <div class="reader-prose" id="readerBody"></div>
-
-        <nav class="reader-pager" id="readerPager" aria-label="Adjacent essays"></nav>
-      </div>
-    </div>
-  </article>
-
-  <!-- Architectural Footer -->
-  <footer class="site-footer">
-    <div class="frame footer-inner">
-      <div class="footer-left">
-        <span class="seal-mark is-sm" aria-hidden="true">欲</span>
-        <span>© 2026 BOYUAN WANG (LETEYU) · ZERO-BUILD STATIC · GITHUB PAGES</span>
-      </div>
-      <div class="footer-right">
+    <!-- Minimal Footer -->
+    <footer class="studio-footer">
+      <span>© 2026 leteyu · Zero-Build Static Engineering Blog · GitHub Pages</span>
+      <div class="footer-links">
         <a href="https://github.com/leteyu" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">Chadianwangle</a>
-        <a href="#top" id="backToTopLink">Top ↑</a>
+        <a href="https://space.bilibili.com/674804368" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://gitee.com/desire-to-meet" target="_blank" rel="noopener noreferrer">Gitee</a>
+        <a href="https://blog.csdn.net/emmmmmmmmmemmmmm" target="_blank" rel="noopener noreferrer">CSDN</a>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
-  <!-- Instant Hairline Command Index (⌘K) -->
+  <!-- Instant Command Palette (⌘K) -->
   <div class="cmd-scrim" id="cmdOverlay" hidden>
-    <div class="cmd-sheet" role="dialog" aria-modal="true" aria-label="Quick index">
-      <div class="cmd-input-bar">
-        <span class="cmd-prompt">/</span>
-        <input id="cmdInput" type="search" placeholder="Search essays, architecture notes, works, or actions…" autocomplete="off" enterkeyhint="go">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Search essays and works">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        <input id="cmdInput" type="search" placeholder="Search essays, architecture notes, works, or theme…" autocomplete="off" enterkeyhint="go">
         <kbd>ESC</kbd>
       </div>
       <div class="cmd-list" id="cmdResults" role="listbox"></div>
     </div>
   </div>
 
-  <div class="toast-bar" id="toastPill" role="status" aria-live="polite" hidden>Link copied</div>
+  <div class="toast-pill" id="toastPill" role="status" aria-live="polite" hidden>Link copied</div>
 
   <script src="./posts.js" defer></script>
   <script src="./app.js" defer></script>
