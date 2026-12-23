@@ -78,16 +78,22 @@ window.BLOG_POSTS = [
     slug: "same-kernel-webview-9010",
     title: "Same-Kernel WebView Sync: Ending Repeated 9010 Blocks on Android & HarmonyOS",
     summary: "Why switching between native HTTP clients and WebView invalidates WAF sessions after verification, and how routing sync through a single Chromium/ArkWeb kernel fixed it.",
-    date: "2026-12-16",
+    date: "2026-12-23",
     category: "Mobile",
     tags: ["Android", "HarmonyOS", "WebView", "Networking"],
     featured: false,
-    readMin: 4,
+    readMin: 5,
     body: [
-      { type: "p", text: "While building Chadianwangle—a read-only coursework reminder for Android (174 KB Java + offline WebView) and HarmonyOS NEXT (ArkTS)—sync requests repeatedly hit WAF 9010 blocks immediately after manual verification." },
+      { type: "p", text: "While building Chadianwangle (Android v5.0.5 Java + offline WebView, 174 KB; HarmonyOS NEXT v3.4.5 ArkTS), sync requests initially hit WAF 9010 blocks right after manual verification and later failed on non-WebView login paths." },
       { type: "h2", text: "1. Root Cause & Same-Kernel Fix" },
       { type: "p", text: "Verification ran inside Chromium/ArkWeb while sync switched back to native HTTP clients, changing the TLS fingerprint and dropping HttpOnly WAF cookies. Routing post-login sync through webViewFetchAsync on Android and a persistent 1×1 hidden ArkWeb on HarmonyOS unified both the TLS stack and cookie container." },
-      { type: "h2", text: "2. Anti-Storm Pacing" },
+      { type: "h2", text: "2. Production Hardening (v5.0.5 / v3.4.5)" },
+      { type: "ul", items: [
+        "Bridge contract parity: Standardized both body and bodyText fields in MainActivity.completeBgFetch so WebView responses never silently deserialize as empty strings.",
+        "Non-destructive cookie seeding: QR, password, and SMS logins sync auth cookies into WebView CookieManager without wiping live WAF cookies (acw_tc / acw_sc__v2), and HarmonyOS isolates host-scoped cookies (JSESSIONID / route) per subdomain.",
+        "Main-frame error gating: HarmonyOS onHttpErrorReceive checks isMainFrame() so missing subresources (404 favicons/images) never poison the main API status, while POST_PREP guards against cross-origin redirects."
+      ]},
+      { type: "h2", text: "3. Anti-Storm Pacing" },
       { type: "p", text: "Pairing the same-kernel transport with aggregate-first queries, jittered serial delays (1.25–2.2s), and an immediate 9010 circuit-breaker eliminated repeated verification loops without bypassing any security check." }
     ]
   },

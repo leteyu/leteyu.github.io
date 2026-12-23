@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" id="themeColorMeta" content="#F4F5F8">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F5F8">
@@ -16,7 +16,7 @@
     (function () {
       var saved = null;
       try { saved = localStorage.getItem("leteyu-studio-theme"); } catch (e) {}
-      var theme = saved || "light";
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
       var meta = document.getElementById("themeColorMeta");
       if (meta) meta.setAttribute("content", theme === "dark" ? "#121417" : "#F4F5F8");
@@ -358,13 +358,13 @@
             <article class="work-item">
               <div class="work-head">
                 <strong>No.3 Chadianwangle</strong>
-                <span class="work-code">v5.0.3 · v3.4.3</span>
+                <span class="work-code">v5.0.5 · v3.4.5</span>
               </div>
               <div class="work-row">
                 <div class="work-thumb is-dark">174K</div>
                 <div class="work-info">
                   <div class="work-tag"><i class="dot-yellow"></i> Android &amp; HarmonyOS</div>
-                  <p>Same-kernel WebView sync &amp; zero-flicker 90° task cards.</p>
+                  <p>Same-kernel WebView sync, ink progress ring &amp; zero-flicker 90° task cards.</p>
                   <div class="work-links-inline">
                     <a href="https://leteyu.github.io/cha-dian-wang-le/" target="_blank" rel="noopener noreferrer">Website ↗</a>
                     <a href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">Source</a>
@@ -384,7 +384,7 @@
                   <div class="work-tag"><i class="dot-yellow"></i> Zero-Upload</div>
                   <p>Local HTML5 Canvas store screenshot cropper and exporter.</p>
                   <div class="work-links-inline">
-                    <a href="https://leteyu.github.io/appgallery-screenshot-studio/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
+                    <a href="https://leteyu.github.io/appgallery-screenshot-studio-v2/" target="_blank" rel="noopener noreferrer">Launch ↗</a>
                     <a href="https://github.com/leteyu/appgallery-screenshot-studio-v2" target="_blank" rel="noopener noreferrer">Source</a>
                   </div>
                 </div>

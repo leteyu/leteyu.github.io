@@ -202,7 +202,7 @@
       if (b.type === "h2") {
         hCount += 1;
         const id = "sec-" + hCount;
-        tocLinks.push('<a href="#' + id + '">' + esc(b.text) + '</a>');
+        tocLinks.push('<a href="#' + id + '" data-sec="' + id + '">' + esc(b.text) + '</a>');
         return '<h2 id="' + id + '">' + esc(b.text) + '</h2>';
       }
       if (b.type === "p") return "<p>" + esc(b.text) + "</p>";
@@ -213,7 +213,17 @@
     }).join("");
 
     if (readerBody) readerBody.innerHTML = html;
-    if (readerToc) readerToc.innerHTML = tocLinks.join("") || '<span class="card-sub">Overview</span>';
+    if (readerToc) {
+      readerToc.innerHTML = tocLinks.join("") || '<span class="card-sub">Overview</span>';
+      readerToc.querySelectorAll("a[data-sec]").forEach(function (link) {
+        link.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          const secId = link.getAttribute("data-sec");
+          const target = secId ? document.getElementById(secId) : null;
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
 
     if (readerPager) {
       const prev = posts[idx - 1];
@@ -295,8 +305,9 @@
 
   const STATIC_CMDS = [
     { label: "MiniCPM Agent Stack (Python)", meta: "WORK", href: "https://github.com/leteyu/minicpm-agent-stack" },
-    { label: "Chadianwangle — Official Website", meta: "WORK", href: "https://leteyu.github.io/cha-dian-wang-le/" },
-    { label: "AppGallery Screenshot Studio v2", meta: "WORK", href: "https://leteyu.github.io/appgallery-screenshot-studio/" },
+    { label: "Chadianwangle — Official Website (v5.0.5 / v3.4.5)", meta: "WORK", href: "https://leteyu.github.io/cha-dian-wang-le/" },
+    { label: "Chadianwangle — GitHub Releases & Source", meta: "WORK", href: "https://github.com/leteyu/cha-dian-wang-le-app" },
+    { label: "AppGallery Screenshot Studio v2", meta: "WORK", href: "https://leteyu.github.io/appgallery-screenshot-studio-v2/" },
     { label: "GitHub Profile (@leteyu)", meta: "LINK", href: "https://github.com/leteyu" },
     { label: "Toggle Light / Dark Theme", meta: "THEME", action: "toggleTheme" }
   ];
